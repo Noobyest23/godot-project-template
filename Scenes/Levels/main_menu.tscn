@@ -1,0 +1,425 @@
+[gd_scene format=3 uid="uid://m41ro7mnj2kc"]
+
+[ext_resource type="Script" uid="uid://c2mif7m7nub6v" path="res://Scripts/MainMenu/main_menu.gd" id="1_qqk0j"]
+[ext_resource type="Script" uid="uid://donx66umw1rl7" path="res://Scripts/Utils/ui_layer.gd" id="2_t475i"]
+[ext_resource type="Texture2D" uid="uid://bmb3m2nqd817o" path="res://Sprites/kenney_input-prompts_1.5/Flairs/Vector/flair_arrow_3.svg" id="2_vytfc"]
+[ext_resource type="Texture2D" uid="uid://10agcq1mli6n" path="res://Sprites/logos/itch-io(1).svg" id="3_wmo1h"]
+[ext_resource type="Texture2D" uid="uid://boyeieom0rsj8" path="res://Sprites/logos/discord(1).svg" id="4_gnv55"]
+[ext_resource type="PackedScene" uid="uid://yacbm1b7m5my" path="res://Scenes/UI/chat.tscn" id="4_xg7my"]
+
+[sub_resource type="Gradient" id="Gradient_qqk0j"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.6453901, 0.82978725, 0.96099293)
+colors = PackedColorArray(0, 0.00052781083, 0.016220743, 1, 0.21568628, 0.21568628, 0.30980393, 0.68235296, 0, 0.00052781083, 0.016220743, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qqk0j"]
+gradient = SubResource("Gradient_qqk0j")
+fill = 3
+fill_from = Vector2(0.5641026, 0)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="Gradient" id="Gradient_t475i"]
+interpolation_mode = 2
+colors = PackedColorArray(0, 0.00052781083, 0.016220743, 1, 2.5930442e-06, 0.021551061, 0.25149658, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xg7my"]
+gradient = SubResource("Gradient_t475i")
+fill = 1
+fill_from = Vector2(0.50427353, 1)
+fill_to = Vector2(0.52991456, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vww6k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gnv55"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b7svq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wnywc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6yab0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w64ul"]
+
+[sub_resource type="Gradient" id="Gradient_vytfc"]
+offsets = PackedFloat32Array(0, 0.58156025)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ccjeu"]
+gradient = SubResource("Gradient_vytfc")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="CurveTexture" id="CurveTexture_xg7my"]
+
+[sub_resource type="Curve" id="Curve_t475i"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.49242428, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_802ib"]
+curve = SubResource("Curve_t475i")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8brup"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(600, 1, 20)
+direction = Vector3(0, -1, 0)
+spread = 25.175
+initial_velocity_min = 152.31999
+initial_velocity_max = 195.37
+gravity = Vector3(0, 0, 0)
+scale_min = 0.19999999
+scale_max = 0.79999995
+scale_curve = SubResource("CurveTexture_802ib")
+emission_curve = SubResource("CurveTexture_xg7my")
+
+[node name="MainMenu" type="Control" unique_id=2144810920]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qqk0j")
+next_level = "uid://qgb335uiwj6l"
+
+[node name="Background" type="TextureRect" parent="." unique_id=139523918]
+self_modulate = Color(1.8247963, 1.8247963, 1.8247963, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -74.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_qqk0j")
+
+[node name="Background2" type="TextureRect" parent="." unique_id=990705618]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -74.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_xg7my")
+
+[node name="MainLayer" type="CanvasLayer" parent="." unique_id=1123147792]
+unique_name_in_owner = true
+script = ExtResource("2_t475i")
+active_layer = true
+metadata/_custom_type_script = "uid://donx66umw1rl7"
+
+[node name="MainPanel" type="Panel" parent="MainLayer" unique_id=1131469945]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.5
+offset_top = -225.5
+offset_right = 151.5
+offset_bottom = 225.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainLayer/MainPanel" unique_id=75680033]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -94.5
+offset_right = 94.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameName" type="Label" parent="MainLayer/MainPanel/VBoxContainer" unique_id=124419885]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Game Title"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MainLayer/MainPanel/VBoxContainer" unique_id=2013900493]
+layout_mode = 2
+
+[node name="Singleplayer" type="Button" parent="MainLayer/MainPanel/VBoxContainer" unique_id=2048179982]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vww6k")
+text = "Singleplayer"
+
+[node name="Multiplayer" type="Button" parent="MainLayer/MainPanel/VBoxContainer" unique_id=1901995324]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vww6k")
+text = "Multiplayer"
+
+[node name="Settings" type="Button" parent="MainLayer/MainPanel/VBoxContainer" unique_id=1840066043]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vww6k")
+text = "Settings"
+
+[node name="Credits" type="Button" parent="MainLayer/MainPanel/VBoxContainer" unique_id=895627989]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vww6k")
+text = "Credits"
+
+[node name="Quit" type="Button" parent="MainLayer/MainPanel/VBoxContainer" unique_id=1608212586]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_vww6k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vww6k")
+text = "Quit"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainLayer" unique_id=25381381]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Itch" type="Button" parent="MainLayer/HBoxContainer" unique_id=1598857057]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gnv55")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_b7svq")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_wnywc")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_6yab0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_w64ul")
+icon = ExtResource("3_wmo1h")
+
+[node name="Discord" type="Button" parent="MainLayer/HBoxContainer" unique_id=1865724207]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gnv55")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_b7svq")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_wnywc")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_6yab0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_w64ul")
+icon = ExtResource("4_gnv55")
+
+[node name="BrowserLayer" type="CanvasLayer" parent="." unique_id=315798798]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("2_t475i")
+metadata/_custom_type_script = "uid://donx66umw1rl7"
+
+[node name="BrowserPanel" type="Panel" parent="BrowserLayer" unique_id=1464648491]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.125
+offset_top = -225.5
+offset_right = 360.125
+offset_bottom = 225.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BrowserLayer/BrowserPanel" unique_id=1758910873]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MultiplayerControls" type="HBoxContainer" parent="BrowserLayer/BrowserPanel/VBoxContainer" unique_id=486750979]
+layout_mode = 2
+
+[node name="HostLan" type="Button" parent="BrowserLayer/BrowserPanel/VBoxContainer/MultiplayerControls" unique_id=58873815]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Host Lan Game"
+
+[node name="RoomNameInput" type="LineEdit" parent="BrowserLayer/BrowserPanel/VBoxContainer/MultiplayerControls" unique_id=795566695]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 16
+placeholder_text = "Lobby Name"
+max_length = 36
+
+[node name="UsernameInput" type="LineEdit" parent="BrowserLayer/BrowserPanel/VBoxContainer/MultiplayerControls" unique_id=1934379258]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(164, 0)
+layout_mode = 2
+text = "Noobyest"
+placeholder_text = "Username"
+max_length = 16
+
+[node name="RandomizeName" type="Button" parent="BrowserLayer/BrowserPanel/VBoxContainer/MultiplayerControls" unique_id=1321597438]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/icon_max_width = 26
+icon = ExtResource("2_vytfc")
+
+[node name="Spacing" type="Control" parent="BrowserLayer/BrowserPanel/VBoxContainer/MultiplayerControls" unique_id=897275622]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ExitServerList" type="Button" parent="BrowserLayer/BrowserPanel/VBoxContainer/MultiplayerControls" unique_id=768867651]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Back"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BrowserLayer/BrowserPanel/VBoxContainer" unique_id=2017769604]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ServerListContainer" type="VBoxContainer" parent="BrowserLayer/BrowserPanel/VBoxContainer/HBoxContainer" unique_id=1430015074]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="LobbyMenu" type="VBoxContainer" parent="BrowserLayer/BrowserPanel/VBoxContainer/HBoxContainer" unique_id=1603776941]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LobbyName" type="Label" parent="BrowserLayer/BrowserPanel/VBoxContainer/HBoxContainer/LobbyMenu" unique_id=1120240244]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Lobby Name"
+autowrap_mode = 2
+clip_text = true
+
+[node name="ChatBox" parent="BrowserLayer/BrowserPanel/VBoxContainer/HBoxContainer/LobbyMenu" unique_id=998714933 instance=ExtResource("4_xg7my")]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+auto_hide = false
+
+[node name="HSeparator" type="HSeparator" parent="BrowserLayer/BrowserPanel/VBoxContainer/HBoxContainer/LobbyMenu" unique_id=2057282149]
+layout_mode = 2
+
+[node name="PlayerList" type="VBoxContainer" parent="BrowserLayer/BrowserPanel/VBoxContainer/HBoxContainer/LobbyMenu" unique_id=796181629]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BrowserLayer/BrowserPanel/VBoxContainer/HBoxContainer/LobbyMenu" unique_id=1803422665]
+layout_mode = 2
+
+[node name="LeaveLobby" type="Button" parent="BrowserLayer/BrowserPanel/VBoxContainer/HBoxContainer/LobbyMenu/HBoxContainer" unique_id=1998400883]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Leave"
+
+[node name="StartMultiplayer" type="Button" parent="BrowserLayer/BrowserPanel/VBoxContainer/HBoxContainer/LobbyMenu/HBoxContainer" unique_id=1861763778]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Start"
+alignment = 0
+
+[node name="CreditsLayer" type="CanvasLayer" parent="." unique_id=912128462]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("2_t475i")
+metadata/_custom_type_script = "uid://donx66umw1rl7"
+
+[node name="CreditsPanel" type="PanelContainer" parent="CreditsLayer" unique_id=1124077776]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -250.0
+offset_right = 380.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CreditsLayer/CreditsPanel" unique_id=1758910874]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderBox" type="HBoxContainer" parent="CreditsLayer/CreditsPanel/VBoxContainer" unique_id=2017769605]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CreditsLayer/CreditsPanel/VBoxContainer/HeaderBox" unique_id=1120240245]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.915347, 0.441306, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 28
+text = "Credits"
+
+[node name="ExitCredits" type="Button" parent="CreditsLayer/CreditsPanel/VBoxContainer/HeaderBox" unique_id=768867652]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Back"
+
+[node name="HSeparator" type="HSeparator" parent="CreditsLayer/CreditsPanel/VBoxContainer" unique_id=2013900494]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CreditsLayer/CreditsPanel/VBoxContainer" unique_id=137437624]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="CreditsContainer" type="VFlowContainer" parent="CreditsLayer/CreditsPanel/VBoxContainer/ScrollContainer" unique_id=24709607]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1698943182]
+modulate = Color(2.9289904, 2.9289904, 2.9289904, 1)
+position = Vector2(563, 685)
+amount = 64
+texture = SubResource("GradientTexture2D_ccjeu")
+lifetime = 21.0
+preprocess = 10.0
+process_material = SubResource("ParticleProcessMaterial_8brup")
+
+[connection signal="pressed" from="BrowserLayer/BrowserPanel/VBoxContainer/MultiplayerControls/HostLan" to="." method="_on_host_button_pressed"]
+[connection signal="pressed" from="BrowserLayer/BrowserPanel/VBoxContainer/MultiplayerControls/ExitServerList" to="." method="_on_back_button_pressed"]

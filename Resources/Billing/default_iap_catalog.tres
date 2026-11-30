@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="IAPCatalog" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Android/Billing/iap_catalog.gd" id="1_catalog"]
+[ext_resource type="Resource" path="res://Resources/Billing/remove_ads.tres" id="2_ads"]
+[ext_resource type="Resource" path="res://Resources/Billing/coins_100.tres" id="3_coins"]
+
+[resource]
+script = ExtResource("1_catalog")
+products = [ExtResource("2_ads"), ExtResource("3_coins")]

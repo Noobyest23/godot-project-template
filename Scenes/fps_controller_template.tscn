@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://dkkybmdud0qsg"]
+
+[ext_resource type="Script" uid="uid://btv07concdiai" path="res://Scripts/Actor/actor_3d.gd" id="1_sgyhk"]
+[ext_resource type="Script" uid="uid://birfr8xb4kwb6" path="res://Scripts/Interactable/Interacter3D.gd" id="2_ntulc"]
+[ext_resource type="Script" uid="uid://b040f32hwm348" path="res://Scripts/Actor/Player/FPSController/fps_controller.gd" id="2_pdhis"]
+[ext_resource type="Script" uid="uid://bbi61453kt50t" path="res://Scripts/Damageable/damageable.gd" id="3_dg7n0"]
+[ext_resource type="Script" uid="uid://cwdr23cw6k8e0" path="res://Scripts/Inventory/inv.gd" id="4_56gi5"]
+[ext_resource type="Script" uid="uid://donx66umw1rl7" path="res://Scripts/Utils/ui_layer.gd" id="6_gxbnh"]
+[ext_resource type="Script" uid="uid://c7spe3fivsnas" path="res://Scripts/Interactable/interactable_ui.gd" id="8_ggxjq"]
+[ext_resource type="PackedScene" uid="uid://buhudtemplate001" path="res://Scenes/UI/hud.tscn" id="9_hudsc"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gxbnh"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ccjeu"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_wcv17"]
+
+[node name="Player" type="CharacterBody3D" unique_id=398854255 node_paths=PackedStringArray("controller", "damageable")]
+velocity = Vector3(0, -177.05122, 0)
+script = ExtResource("1_sgyhk")
+controller = NodePath("FPSController")
+damageable = NodePath("Damageable")
+metadata/_custom_type_script = "uid://btv07concdiai"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=993139188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5517584, 0)
+current = true
+
+[node name="Interacter3D" type="ShapeCast3D" parent="Camera3D" unique_id=254142780]
+shape = SubResource("SphereShape3D_gxbnh")
+target_position = Vector3(0, 0, -5)
+max_results = 1
+collision_mask = 2
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("2_ntulc")
+metadata/_custom_type_script = "uid://birfr8xb4kwb6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1767935800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_ccjeu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1732957510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_wcv17")
+
+[node name="FPSController" type="Node" parent="." unique_id=1008712176 node_paths=PackedStringArray("actor", "head", "camera", "ui_layer")]
+script = ExtResource("2_pdhis")
+actor = NodePath("..")
+head = NodePath("..")
+camera = NodePath("../Camera3D")
+ui_layer = NodePath("../UILayer")
+movement_speed = 5.0
+jump_height = 2.5
+metadata/_custom_type_script = "uid://b040f32hwm348"
+
+[node name="Damageable" type="Node" parent="." unique_id=1748150567]
+script = ExtResource("3_dg7n0")
+metadata/_custom_type_script = "uid://bbi61453kt50t"
+
+[node name="Inv" type="Node" parent="." unique_id=926754742]
+script = ExtResource("4_56gi5")
+max_size = 10
+metadata/_custom_type_script = "uid://cwdr23cw6k8e0"
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1564886973]
+script = ExtResource("6_gxbnh")
+active_layer = true
+capture_mouse = true
+metadata/_custom_type_script = "uid://donx66umw1rl7"
+
+[node name="InteractableUI" type="RichTextLabel" parent="UILayer" unique_id=1078355018 node_paths=PackedStringArray("interacter")]
+clip_contents = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -121.0
+offset_right = 20.0
+offset_bottom = -98.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 4
+focus_mode = 0
+mouse_filter = 2
+autowrap_mode = 0
+script = ExtResource("8_ggxjq")
+interacter = NodePath("../../Camera3D/Interacter3D")
+
+[node name="HUD" parent="UILayer" instance=ExtResource("9_hudsc")]
+layout_mode = 3
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2

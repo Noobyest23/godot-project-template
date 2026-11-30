@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://qgb335uiwj6l"]
+
+[ext_resource type="PackedScene" uid="uid://dkkybmdud0qsg" path="res://Scenes/fps_controller_template.tscn" id="1_eashe"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3dryh"]
+albedo_color = Color(0.2627451, 0.5411765, 1, 1)
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ebmjs"]
+albedo_color = Color(1, 0.13725491, 0.21176471, 1)
+emission_enabled = true
+emission = Color(0.9647059, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wowpa"]
+albedo_color = Color(0.53333336, 0.8901961, 0.023529412, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6n1o5"]
+albedo_color = Color(0.080783345, 0.080783345, 0.080783345, 1)
+
+[node name="3d_shapes" type="Node3D" unique_id=1781767413]
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=660040925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.561834, -0.38554335, -0.29134786)
+material_override = SubResource("StandardMaterial3D_3dryh")
+use_collision = true
+radial_segments = 24
+rings = 12
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="." unique_id=639044355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43075955, -0.6119907, -2.5099587)
+use_collision = true
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_ebmjs")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=827096985]
+transform = Transform3D(0.9934394, 0.11436081, 0, -0.11162586, 0.96968114, -0.21738975, -0.02486086, 0.21596348, 0.9760849, -1.5714029, 0.047825992, -1.7242944)
+use_collision = true
+size = Vector3(1, 2.194336, 1)
+material = SubResource("StandardMaterial3D_wowpa")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=137581263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2722054, 0)
+use_collision = true
+size = Vector3(5000, 0.238, 5000)
+material = SubResource("StandardMaterial3D_6n1o5")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1249689574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27377832, 0, -0.4062047)
+light_color = Color(0.63375676, 0.6337568, 0.63375676, 1)
+light_energy = 3.918
+light_size = 0.088
+omni_attenuation = 2.0
+
+[node name="FPSController" parent="." unique_id=1608968972 instance=ExtResource("1_eashe")]

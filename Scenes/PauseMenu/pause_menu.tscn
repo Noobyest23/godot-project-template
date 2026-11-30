@@ -1,0 +1,667 @@
+[gd_scene format=3 uid="uid://c54ircx30ht06"]
+
+[ext_resource type="Script" uid="uid://eofuq7dfc06q" path="res://Scripts/PauseMenu/pause_menu.gd" id="1_bgicp"]
+[ext_resource type="Script" uid="uid://bc2wodcp8snir" path="res://Scripts/Savable/savable.gd" id="3_xnjb5"]
+[ext_resource type="Script" uid="uid://d1wai6qsltk0u" path="res://Scripts/Utils/scroll_container_input_scroll.gd" id="4_40me1"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_xnjb5"]
+action = &"Move Forward"
+
+[sub_resource type="InputEventAction" id="InputEventAction_ldxlg"]
+action = &"Move Backward"
+
+[sub_resource type="InputEventAction" id="InputEventAction_2hb42"]
+action = &"Move Left"
+
+[sub_resource type="InputEventAction" id="InputEventAction_l57pd"]
+action = &"Move Right"
+
+[sub_resource type="InputEventAction" id="InputEventAction_40me1"]
+action = &"Interact"
+
+[sub_resource type="InputEventAction" id="InputEventAction_7flpu"]
+action = &"Open Chat"
+
+[sub_resource type="InputEventAction" id="InputEventAction_k7vax"]
+action = &"Jump"
+
+[sub_resource type="InputEventAction" id="InputEventAction_bgicp"]
+action = &"ui_cancel"
+pressed = true
+
+[sub_resource type="Shortcut" id="Shortcut_pmgrh"]
+events = [SubResource("InputEventAction_bgicp")]
+
+[node name="PauseMenu" type="PanelContainer" unique_id=560989184]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -437.0
+offset_top = -249.0
+offset_right = 454.0
+offset_bottom = 251.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_bgicp")
+rebindable_controls = Array[InputEventAction]([SubResource("InputEventAction_xnjb5"), SubResource("InputEventAction_ldxlg"), SubResource("InputEventAction_2hb42"), SubResource("InputEventAction_l57pd"), SubResource("InputEventAction_40me1"), SubResource("InputEventAction_7flpu"), SubResource("InputEventAction_k7vax")])
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=249860786]
+layout_mode = 2
+
+[node name="TabContainer" type="TabContainer" parent="HBoxContainer" unique_id=197683313]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/icon_max_width = 32
+theme_override_font_sizes/font_size = 10
+current_tab = 4
+clip_tabs = false
+
+[node name="Display" type="PanelContainer" parent="HBoxContainer/TabContainer" unique_id=579634524]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+metadata/_tab_index = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/TabContainer/Display" unique_id=1065592592]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/TabContainer/Display/ScrollContainer" unique_id=983818560]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Fullscreen" type="CheckButton" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer" unique_id=1941604307 groups=["SettingsOption"]]
+editor_description = "Toggles fullscreen on the window (Borderless Fullscreen)"
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Brightness/HSlider")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Resolution/OptionButton")
+focus_next = NodePath("../Resolution/OptionButton")
+focus_previous = NodePath("../Brightness/HSlider")
+text = "Fullscreen
+"
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer/Fullscreen" unique_id=22979867 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("..")
+properties = Array[String](["button_pressed"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="Resolution" type="HBoxContainer" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer" unique_id=20396912]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer/Resolution" unique_id=1671263975]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer/Resolution" unique_id=536535024]
+layout_mode = 2
+text = "Resolution"
+
+[node name="OptionButton" type="OptionButton" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer/Resolution" unique_id=933064092 groups=["SettingsOption"]]
+editor_description = "The Resolution in pixels of what the game renders at, lower values will often increase performance."
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../Fullscreen")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../../Anti Aliasing/OptionButton")
+focus_next = NodePath("../../Anti Aliasing/OptionButton")
+focus_previous = NodePath("../../Fullscreen")
+selected = 0
+item_count = 4
+popup/item_0/text = "native"
+popup/item_0/id = 3
+popup/item_1/text = "1280x720"
+popup/item_1/id = 0
+popup/item_2/text = "1600x900"
+popup/item_2/id = 1
+popup/item_3/text = "1920x1080"
+popup/item_3/id = 2
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer/Resolution" unique_id=1533245472 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("../OptionButton")
+properties = Array[String](["selected"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="Anti Aliasing" type="HBoxContainer" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer" unique_id=1233741570]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer/Anti Aliasing" unique_id=412587125]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer/Anti Aliasing" unique_id=1241149598]
+layout_mode = 2
+text = "Anti-Aliasing"
+
+[node name="OptionButton" type="OptionButton" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer/Anti Aliasing" unique_id=1189720905 groups=["SettingsOption"]]
+editor_description = "Anti-Aliasing smoothens jagged edges along objects.
+
+MSAA: Focuses on object geometry to smooth edges. It delivers a very crisp, high-quality image but has a significant impact on performance.
+
+TAA: Works by jittering the camera and accumulating frames over time. It is faster than MSAA and handles shimmering well, but produces a slightly blurrier image in motion.
+
+FXAA/SMAA: Uses a post-processing shader to blur jagged edges after the frame is rendered. These are the fastest options but can result in a softer overall image."
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../Resolution/OptionButton")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../../HDR")
+focus_next = NodePath("../../HDR")
+focus_previous = NodePath("../../Resolution/OptionButton")
+selected = 0
+item_count = 7
+popup/item_0/text = "OFF"
+popup/item_0/id = 3
+popup/item_1/text = "MSAA 2x (Average)"
+popup/item_1/id = 0
+popup/item_2/text = "MSAA 4x (Slow)"
+popup/item_2/id = 1
+popup/item_3/text = "MSAA 8x (Slowest)"
+popup/item_3/id = 2
+popup/item_4/text = "TAA (Fast)"
+popup/item_4/id = 4
+popup/item_5/text = "FXAA (Fast)"
+popup/item_5/id = 5
+popup/item_6/text = "SMAA (Average)"
+popup/item_6/id = 6
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer/Anti Aliasing" unique_id=945267522 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("../OptionButton")
+properties = Array[String](["selected"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="HDR" type="CheckButton" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer" unique_id=443483297 groups=["SettingsOption"]]
+editor_description = "Enables High Dynamic Range for increased contrast and more vibrant colors. If your monitor does not support HDR, this setting will be disabled. If you switch between monitors and HDR is no longer supported SDR will be used as a fallback."
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Anti Aliasing/OptionButton")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Vsync")
+focus_next = NodePath("../Vsync")
+focus_previous = NodePath("../Anti Aliasing/OptionButton")
+text = "Use HDR"
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer/HDR" unique_id=1568392733 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("..")
+properties = Array[String](["button_pressed"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="Vsync" type="CheckButton" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer" unique_id=285838223 groups=["SettingsOption"]]
+editor_description = "Caps the framerate to the screens refresh rate to prevent screen tearing"
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../HDR")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Brightness/HSlider")
+focus_next = NodePath("../Brightness/HSlider")
+focus_previous = NodePath("../HDR")
+text = "VSync"
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer/Vsync" unique_id=651581654 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("..")
+properties = Array[String](["button_pressed"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="Brightness" type="HBoxContainer" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer" unique_id=395264541]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer/Brightness" unique_id=1373451137]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer/Brightness" unique_id=1435634953]
+layout_mode = 2
+text = "Gamma"
+
+[node name="HSlider" type="HSlider" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer/Brightness" unique_id=1883489983 groups=["SettingsOption"]]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../Vsync")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../../Fullscreen")
+focus_next = NodePath("../../Fullscreen")
+focus_previous = NodePath("../../Vsync")
+min_value = 0.5
+max_value = 1.5
+step = 0.1
+value = 1.0
+tick_count = 1
+ticks_position = 3
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Display/ScrollContainer/VBoxContainer/Brightness" unique_id=1775930011 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("../HSlider")
+properties = Array[String](["value"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="Graphics" type="PanelContainer" parent="HBoxContainer/TabContainer" unique_id=1514606127]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+metadata/_tab_index = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/TabContainer/Graphics" unique_id=1964646187]
+layout_mode = 2
+follow_focus = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer" unique_id=1782419145]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Shadow Quality" type="HBoxContainer" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer" unique_id=1946853578]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Shadow Quality" unique_id=2118714544]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Shadow Quality" unique_id=1445503546]
+layout_mode = 2
+text = "Shadow Quality"
+
+[node name="OptionButton" type="OptionButton" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Shadow Quality" unique_id=540474784 groups=["SettingsOption"]]
+editor_description = "Lower quality shadows have harder borders while being faster to render."
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../Bloom/HSlider")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../../Texture Quality/OptionButton")
+focus_next = NodePath("../../Texture Quality/OptionButton")
+focus_previous = NodePath("../../Bloom/HSlider")
+selected = 1
+item_count = 4
+popup/item_0/text = "Low"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "High"
+popup/item_2/id = 2
+popup/item_3/text = "Ultra"
+popup/item_3/id = 3
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Shadow Quality" unique_id=590620192 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("../OptionButton")
+properties = Array[String](["selected"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="Texture Quality" type="HBoxContainer" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer" unique_id=2081739624]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Texture Quality" unique_id=57558238]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Texture Quality" unique_id=1148114693]
+layout_mode = 2
+text = "Texture Quality"
+
+[node name="OptionButton" type="OptionButton" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Texture Quality" unique_id=1694380184 groups=["SettingsOption"]]
+editor_description = "Controls the clarity of surfaces, particularly when viewed at a sharp angle or from a distance. Higher settings prevent floor and wall textures from looking blurry or \"muddy\" as they move away from the camera."
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../Shadow Quality/OptionButton")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../../SSAO")
+focus_next = NodePath("../../SSAO")
+focus_previous = NodePath("../../Shadow Quality/OptionButton")
+selected = 1
+item_count = 4
+popup/item_0/text = "Low"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "High"
+popup/item_2/id = 2
+popup/item_3/text = "Ultra"
+popup/item_3/id = 3
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Texture Quality" unique_id=1370241190 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("../OptionButton")
+properties = Array[String](["selected"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="SSAO" type="CheckButton" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer" unique_id=1729893820 groups=["SettingsOption"]]
+editor_description = "SSAO (Screen Space Ambient Occlusion) Makes intersections where objects meet darker (in screen space)."
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Texture Quality/OptionButton")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../SSR")
+focus_next = NodePath("../SSR")
+focus_previous = NodePath("../Texture Quality/OptionButton")
+text = "SSAO
+"
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/SSAO" unique_id=2136440722 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("..")
+properties = Array[String](["button_pressed"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="SSR" type="CheckButton" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer" unique_id=274911154 groups=["SettingsOption"]]
+editor_description = "SSR (Screen Space Reflections) Makes reflective surfaces reflect other objects that are also visible on the screen"
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../SSAO")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Bloom/HSlider")
+focus_next = NodePath("../Bloom/HSlider")
+focus_previous = NodePath("../SSAO")
+text = "SSR
+"
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/SSR" unique_id=722703185 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("..")
+properties = Array[String](["button_pressed"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="Bloom" type="HBoxContainer" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer" unique_id=439092850]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Bloom" unique_id=621994540]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Bloom" unique_id=166881915]
+layout_mode = 2
+text = "Bloom"
+
+[node name="HSlider" type="HSlider" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Bloom" unique_id=1213356691 groups=["SettingsOption"]]
+editor_description = "Causes bright light sources to glow and bleed into surrounding areas. This creates a more cinematic atmosphere and simulates the way eyes react to intense light, but can slightly reduce performance."
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../SSR")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../../Tonemap/OptionButton")
+focus_next = NodePath("../../Tonemap/OptionButton")
+focus_previous = NodePath("../../SSR")
+max_value = 1.0
+step = 0.1
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Bloom" unique_id=1862729282 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("../HSlider")
+properties = Array[String](["value"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="Tonemap" type="HBoxContainer" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer" unique_id=1918562637]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Tonemap" unique_id=329080409]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Tonemap" unique_id=1157956700]
+layout_mode = 2
+text = "Tonemap"
+
+[node name="OptionButton" type="OptionButton" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Tonemap" unique_id=1159017178 groups=["SettingsOption"]]
+editor_description = "Tonemapping defines how high-intensity colors and lighting are mapped to your screen's display range. This affects the overall \"look,\" contrast, and color accuracy of the game world.
+
+Linear: No processing applied. Bright areas may appear \"blown out\" or purely white, lacking detail in highlights.
+
+Reinhard: A classic algorithm that preserves highlight detail by gradually darkening bright areas. It produces a softer, more natural look.
+
+Filmic: Mimics the high-contrast look of photographic film. It provides deep blacks and a punchy, cinematic aesthetic.
+
+ACES: The industry standard for cinema. It offers a very high-quality, professional film look with excellent color preservation in bright highlights.
+
+AgX: A modern, state-of-the-art tonemapper that handles highly saturated colors (like bright neon lights) much more realistically than older methods, avoiding the \"gray-out\" effect in highlights."
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../Bloom/HSlider")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../../SDFGI")
+focus_next = NodePath("../../SDFGI")
+focus_previous = NodePath("../../Bloom/HSlider")
+selected = 0
+item_count = 5
+popup/item_0/text = "Linear"
+popup/item_0/id = 0
+popup/item_1/text = "Reinhard"
+popup/item_1/id = 1
+popup/item_2/text = "Filmic"
+popup/item_2/id = 2
+popup/item_3/text = "ACES"
+popup/item_3/id = 3
+popup/item_4/text = "AgX"
+popup/item_4/id = 4
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Tonemap" unique_id=375355743 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("../OptionButton")
+properties = Array[String](["selected"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="SDFGI" type="CheckButton" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer" unique_id=1037997009 groups=["SettingsOption"]]
+editor_description = "SDFGI (Signed Distance Field Global Illumination): A real-time global illumination technique that calculates how light bounces off surfaces, creates realistic ambient lighting, and generates soft, natural shadows
+
+SDFGI is dynamic and updates automatically when objects move or lights change, making it ideal for large, open-world environments. However, because it relies on voxel-like Signed Distance Fields to calculate lighting in real-time, it can have a noticeable impact on CPU and GPU performance."
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Tonemap/OptionButton")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../Volumetric Fog")
+focus_previous = NodePath("../Tonemap/OptionButton")
+text = "SDFGI"
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/SDFGI" unique_id=2053593303 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("..")
+properties = Array[String](["button_pressed"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="Volumetric Fog" type="CheckButton" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer" unique_id=315457493 groups=["SettingsOption"]]
+editor_description = "Toggles Volumetric Fog"
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../SDFGI")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Shadow Quality/OptionButton")
+focus_next = NodePath("../Shadow Quality/OptionButton")
+focus_previous = NodePath("../SDFGI")
+disabled = true
+text = "Volumetric Fog"
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Volumetric Fog" unique_id=1790185201 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("..")
+properties = Array[String](["button_pressed"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="Audio" type="PanelContainer" parent="HBoxContainer/TabContainer" unique_id=1820288679]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+metadata/_tab_index = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/TabContainer/Audio" unique_id=287434015]
+layout_mode = 2
+follow_focus = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/TabContainer/Audio/ScrollContainer" unique_id=1581976174]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Master" type="HBoxContainer" parent="HBoxContainer/TabContainer/Audio/ScrollContainer/VBoxContainer" unique_id=624545727]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/TabContainer/Audio/ScrollContainer/VBoxContainer/Master" unique_id=1285181632]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/TabContainer/Audio/ScrollContainer/VBoxContainer/Master" unique_id=1512524063]
+layout_mode = 2
+text = "Master"
+
+[node name="HSlider" type="HSlider" parent="HBoxContainer/TabContainer/Audio/ScrollContainer/VBoxContainer/Master" unique_id=1602044953 groups=["SettingsOption"]]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
+max_value = 1.0
+step = 0.1
+value = 0.5
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Audio/ScrollContainer/VBoxContainer/Master" unique_id=569268534 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("../HSlider")
+properties = Array[String](["value"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="Keyboard & Mouse" type="PanelContainer" parent="HBoxContainer/TabContainer" unique_id=1816846494]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/TabContainer/Keyboard & Mouse" unique_id=2015677624]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/TabContainer/Keyboard & Mouse/ScrollContainer" unique_id=1843129753]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="LookSens" type="HBoxContainer" parent="HBoxContainer/TabContainer/Keyboard & Mouse/ScrollContainer/VBoxContainer" unique_id=737482009]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/TabContainer/Keyboard & Mouse/ScrollContainer/VBoxContainer/LookSens" unique_id=466351837]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/TabContainer/Keyboard & Mouse/ScrollContainer/VBoxContainer/LookSens" unique_id=879916534]
+layout_mode = 2
+text = "Look Sensitivity"
+
+[node name="HSlider" type="HSlider" parent="HBoxContainer/TabContainer/Keyboard & Mouse/ScrollContainer/VBoxContainer/LookSens" unique_id=1072142827 groups=["SettingsOption"]]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../Vsync")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../../Fullscreen")
+focus_next = NodePath("../../Fullscreen")
+focus_previous = NodePath("../../Vsync")
+min_value = 0.5
+max_value = 1.5
+step = 0.1
+value = 1.0
+tick_count = 1
+ticks_position = 3
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Keyboard & Mouse/ScrollContainer/VBoxContainer/LookSens" unique_id=1628209128 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("../HSlider")
+properties = Array[String](["value"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="HBoxContainer" type="GridContainer" parent="HBoxContainer/TabContainer/Keyboard & Mouse/ScrollContainer/VBoxContainer" unique_id=422364918]
+layout_mode = 2
+size_flags_horizontal = 4
+columns = 2
+
+[node name="Controller" type="PanelContainer" parent="HBoxContainer/TabContainer" unique_id=1710684402]
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/TabContainer/Controller" unique_id=498792750]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/TabContainer/Controller/ScrollContainer" unique_id=571184860]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="LookSens" type="HBoxContainer" parent="HBoxContainer/TabContainer/Controller/ScrollContainer/VBoxContainer" unique_id=665392670]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/TabContainer/Controller/ScrollContainer/VBoxContainer/LookSens" unique_id=659161247]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/TabContainer/Controller/ScrollContainer/VBoxContainer/LookSens" unique_id=1499615290]
+layout_mode = 2
+text = "Look Sensitivity"
+
+[node name="HSlider" type="HSlider" parent="HBoxContainer/TabContainer/Controller/ScrollContainer/VBoxContainer/LookSens" unique_id=442976007 groups=["SettingsOption"]]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+min_value = 0.5
+max_value = 1.5
+step = 0.1
+value = 1.0
+tick_count = 1
+ticks_position = 3
+
+[node name="Savable" type="Node" parent="HBoxContainer/TabContainer/Controller/ScrollContainer/VBoxContainer/LookSens" unique_id=36912700 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("../HSlider")
+properties = Array[String](["value"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"
+
+[node name="HBoxContainer" type="GridContainer" parent="HBoxContainer/TabContainer/Controller/ScrollContainer/VBoxContainer" unique_id=711814579]
+layout_mode = 2
+size_flags_horizontal = 4
+columns = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1742576508]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseButton" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1158454382]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/icon_max_width = 32
+shortcut = SubResource("Shortcut_pmgrh")
+text = "Close"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/VBoxContainer" unique_id=1523168199]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("4_40me1")
+
+[node name="Description" type="Label" parent="HBoxContainer/VBoxContainer/ScrollContainer" unique_id=1404207623]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+autowrap_mode = 2
+
+[node name="Savable" type="Node" parent="." unique_id=1865436276 node_paths=PackedStringArray("node") groups=["Savable"]]
+script = ExtResource("3_xnjb5")
+node = NodePath("..")
+properties = Array[String](["serialized_keybinds"])
+metadata/_custom_type_script = "uid://bc2wodcp8snir"

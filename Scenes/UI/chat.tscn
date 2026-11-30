@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://yacbm1b7m5my"]
+
+[ext_resource type="Script" uid="uid://c0rogsu5obgqq" path="res://Scripts/Utils/chat.gd" id="1_fstny"]
+
+[node name="ChatBox" type="VBoxContainer" unique_id=998714933]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -224.0
+offset_right = 464.0
+grow_vertical = 0
+script = ExtResource("1_fstny")
+
+[node name="Chat" type="FoldableContainer" parent="." unique_id=117819907]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+title_position = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Chat" unique_id=1375099721]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_following = true
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=1155587239]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Press T to chat :expression: for emoji"
+
+[node name="Timer" type="Timer" parent="." unique_id=1263404366]
+unique_name_in_owner = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

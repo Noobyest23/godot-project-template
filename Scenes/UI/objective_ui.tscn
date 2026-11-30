@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://weyxgoodb1br"]
+
+[ext_resource type="Script" uid="uid://bwwl00dhj1iiy" path="res://Scripts/Objective/objective_ui.gd" id="1_q4fvn"]
+
+[sub_resource type="Gradient" id="Gradient_n2qpw"]
+colors = PackedColorArray(0.11372549, 0.11372549, 0.11372549, 0, 0.101960786, 0.101960786, 0.101960786, 0.654902)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8brup"]
+gradient = SubResource("Gradient_n2qpw")
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ccjeu"]
+texture = SubResource("GradientTexture2D_8brup")
+
+[node name="Objective_UI" type="PanelContainer" unique_id=1795291747]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_ccjeu")
+script = ExtResource("1_q4fvn")
+
+[node name="Objectives" type="VBoxContainer" parent="." unique_id=1575084558]
+unique_name_in_owner = true
+layout_mode = 2

@@ -1,0 +1,29 @@
+id,en,es,fr,de,ja
+MENU_SINGLEPLAYER,Singleplayer,Un jugador,Un joueur,Einzelspieler,シングルプレイ
+MENU_MULTIPLAYER,Multiplayer,Multijugador,Multijoueur,Mehrspieler,マルチプレイ
+MENU_SETTINGS,Settings,Ajustes,Paramètres,Einstellungen,設定
+MENU_QUIT,Quit,Salir,Quitter,Beenden,終了
+MENU_HOST_LAN,Host LAN Game,Crear partida LAN,Créer partie LAN,LAN-Spiel hosten,LANゲームをホスト
+MENU_JOIN,Join Game,Unirse,Rejoindre,Beitreten,参加
+MENU_START_GAME,Start Game,Iniciar juego,Commencer,Spiel starten,ゲーム開始
+MENU_LEAVE_LOBBY,Leave Lobby,Salir de la sala,Quitter le salon,Lobby verlassen,ロビーを退出
+SETTINGS_DISPLAY,Display,Pantalla,Affichage,Anzeige,画面
+SETTINGS_GRAPHICS,Graphics,Gráficos,Graphismes,Grafik,グラフィック
+SETTINGS_AUDIO,Audio,Audio,Audio,Audio,オーディオ
+SETTINGS_CONTROLS,Controls,Controles,Commandes,Steuerung,操作
+SETTINGS_ACCESSIBILITY,Accessibility,Accesibilidad,Accessibilité,Barrierefreiheit,アクセシビリティ
+SETTINGS_LANGUAGE,Language,Idioma,Langue,Sprache,言語
+SETTINGS_FULLSCREEN,Fullscreen,Pantalla completa,Plein écran,Vollbild,全画面表示
+SETTINGS_RESOLUTION,Resolution,Resolución,Résolution,Auflösung,解像度
+SETTINGS_VSYNC,VSync,Sincronización vertical,Synchronisation verticale,VSync,垂直同期
+SETTINGS_BRIGHTNESS,Brightness,Brillo,Luminosité,Helligkeit,明るさ
+SETTINGS_UI_SCALE,UI Scale,Escala de interfaz,Échelle de l'interface,UI-Skalierung,UIスケール
+SETTINGS_SCREEN_SHAKE,Screen Shake,Temblor de pantalla,Secousse d'écran,Bildschirmwackeln,画面の揺れ
+SETTINGS_COLORBLIND,Colorblind Filter,Filtro de daltonismo,Filtre daltonisme,Farbenblind-Filter,色覚サポート
+HUD_HEALTH,Health,Salud,Santé,Gesundheit,体力
+HUD_STAMINA,Stamina,Resistencia,Endurance,Ausdauer,スタミナ
+HUD_OBJECTIVE,Current Objective,Objetivo actual,Objectif actuel,Aktuelles Ziel,現在の目標
+MSG_GAME_SAVED,Game Saved!,¡Partida guardada!,Partie sauvegardée !,Spiel gespeichert!,セーブ完了！
+MSG_DISCONNECTED,Disconnected from server,Desconectado del servidor,Déconnecté du serveur,Vom Server getrennt,サーバーから切断されました
+BTN_CLOSE,Close,Cerrar,Fermer,Schließen,閉じる
+BTN_RESET_DEFAULTS,Reset to Defaults,Restablecer valores,Réinitialiser,Auf Standard zurücksetzen,デフォルトに戻す

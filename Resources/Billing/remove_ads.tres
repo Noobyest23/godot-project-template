@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="IAPProduct" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Android/Billing/iap_product.gd" id="1_product"]
+
+[resource]
+script = ExtResource("1_product")
+id = "remove_ads"
+product_type = 1
+title = "Remove Ads"
+description = "Permanently disable banner and interstitial ads."
+default_price = "$2.99"
+consumable_amount = 0

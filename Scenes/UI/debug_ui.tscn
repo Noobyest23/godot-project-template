@@ -1,0 +1,629 @@
+[gd_scene format=3 uid="uid://e4v1bq0bupl6"]
+
+[ext_resource type="Script" uid="uid://wvw4hrsmks3r" path="res://Scripts/UI/Debug UI/debug_ui.gd" id="1_2hhae"]
+[ext_resource type="StyleBox" uid="uid://8odrou52xmsa" path="res://rounded-style-box.tres" id="1_l4guh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wcv17"]
+
+[sub_resource type="Gradient" id="Gradient_2hhae"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2hhae"]
+gradient = SubResource("Gradient_2hhae")
+width = 1
+height = 1
+
+[node name="DebugUI" type="Control" unique_id=1737746667]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -350.0
+offset_bottom = 434.0
+grow_horizontal = 0
+script = ExtResource("1_2hhae")
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=652264568]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wcv17")
+current_tab = 1
+
+[node name="Performance" type="VBoxContainer" parent="TabContainer" unique_id=2051226237]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Overview" type="PanelContainer" parent="TabContainer/Performance" unique_id=724491732]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_l4guh")
+
+[node name="PerformanceOverviewLabel" type="Label" parent="TabContainer/Performance/Overview" unique_id=1531934026]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "put the stuff here!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="MemGraph" type="PanelContainer" parent="TabContainer/Performance" unique_id=167000730]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_l4guh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Performance/MemGraph" unique_id=772776386]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Performance/MemGraph/VBoxContainer" unique_id=1741215596]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="16Padding2" type="Control" parent="TabContainer/Performance/MemGraph/VBoxContainer/HBoxContainer" unique_id=1751952996]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Performance/MemGraph/VBoxContainer/HBoxContainer" unique_id=1104931945]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Memory
+(MB)"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="TabContainer/Performance/MemGraph/VBoxContainer/HBoxContainer" unique_id=1347851430]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Performance/MemGraph/VBoxContainer/HBoxContainer/Panel" unique_id=559423417]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MemGraphSlider1" type="VSlider" parent="TabContainer/Performance/MemGraph/VBoxContainer/HBoxContainer/Panel/HBoxContainer" unique_id=885958522]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(15.5, 45)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_icons/grabber = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/tick = SubResource("GradientTexture2D_2hhae")
+max_value = 1.0
+step = 0.01
+value = 0.5
+editable = false
+scrollable = false
+
+[node name="MemGraphSlider2" type="VSlider" parent="TabContainer/Performance/MemGraph/VBoxContainer/HBoxContainer/Panel/HBoxContainer" unique_id=920962589]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(15.5, 45)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_icons/grabber = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/tick = SubResource("GradientTexture2D_2hhae")
+max_value = 1.0
+step = 0.01
+value = 0.5
+editable = false
+scrollable = false
+
+[node name="MemGraphSlider3" type="VSlider" parent="TabContainer/Performance/MemGraph/VBoxContainer/HBoxContainer/Panel/HBoxContainer" unique_id=916808112]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(15.5, 45)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_icons/grabber = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/tick = SubResource("GradientTexture2D_2hhae")
+max_value = 1.0
+step = 0.01
+value = 0.5
+editable = false
+scrollable = false
+
+[node name="MemGraphSlider4" type="VSlider" parent="TabContainer/Performance/MemGraph/VBoxContainer/HBoxContainer/Panel/HBoxContainer" unique_id=927592238]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(15.5, 45)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_icons/grabber = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/tick = SubResource("GradientTexture2D_2hhae")
+max_value = 1.0
+step = 0.01
+value = 0.5
+editable = false
+scrollable = false
+
+[node name="MemGraphSlider5" type="VSlider" parent="TabContainer/Performance/MemGraph/VBoxContainer/HBoxContainer/Panel/HBoxContainer" unique_id=6116604]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(15.5, 45)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_icons/grabber = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/tick = SubResource("GradientTexture2D_2hhae")
+max_value = 1.0
+step = 0.01
+value = 0.5
+editable = false
+scrollable = false
+
+[node name="MemGraphSlider6" type="VSlider" parent="TabContainer/Performance/MemGraph/VBoxContainer/HBoxContainer/Panel/HBoxContainer" unique_id=1954389869]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(15.5, 45)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_icons/grabber = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/tick = SubResource("GradientTexture2D_2hhae")
+max_value = 1.0
+step = 0.01
+value = 0.5
+editable = false
+scrollable = false
+
+[node name="MemGraphSlider7" type="VSlider" parent="TabContainer/Performance/MemGraph/VBoxContainer/HBoxContainer/Panel/HBoxContainer" unique_id=518255500]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(15.5, 45)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_icons/grabber = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/tick = SubResource("GradientTexture2D_2hhae")
+max_value = 1.0
+step = 0.01
+value = 0.5
+editable = false
+scrollable = false
+
+[node name="MemGraphSlider8" type="VSlider" parent="TabContainer/Performance/MemGraph/VBoxContainer/HBoxContainer/Panel/HBoxContainer" unique_id=689937002]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(15.5, 45)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_icons/grabber = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/tick = SubResource("GradientTexture2D_2hhae")
+max_value = 1.0
+step = 0.01
+value = 0.5
+editable = false
+scrollable = false
+
+[node name="MemGraphSlider9" type="VSlider" parent="TabContainer/Performance/MemGraph/VBoxContainer/HBoxContainer/Panel/HBoxContainer" unique_id=1763136803]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(15.5, 45)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_icons/grabber = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/tick = SubResource("GradientTexture2D_2hhae")
+max_value = 1.0
+step = 0.01
+value = 0.5
+editable = false
+scrollable = false
+
+[node name="MemGraphSlider10" type="VSlider" parent="TabContainer/Performance/MemGraph/VBoxContainer/HBoxContainer/Panel/HBoxContainer" unique_id=913511417]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(15.5, 45)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_icons/grabber = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_2hhae")
+theme_override_icons/tick = SubResource("GradientTexture2D_2hhae")
+max_value = 1.0
+step = 0.01
+value = 0.5
+editable = false
+scrollable = false
+
+[node name="GraphPeak" type="Label" parent="TabContainer/Performance/MemGraph/VBoxContainer/HBoxContainer" unique_id=1651167533]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 12
+text = "Peak:"
+autowrap_mode = 2
+
+[node name="16Padding3" type="Control" parent="TabContainer/Performance/MemGraph/VBoxContainer/HBoxContainer" unique_id=467220014]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Performance/MemGraph/VBoxContainer" unique_id=928048106]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 12
+text = "Time (30 Seconds)"
+horizontal_alignment = 1
+
+[node name="Rendering" type="VBoxContainer" parent="TabContainer" unique_id=1748445210]
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="DebugView" type="PanelContainer" parent="TabContainer/Rendering" unique_id=542308328]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_l4guh")
+
+[node name="GridContainer" type="GridContainer" parent="TabContainer/Rendering/DebugView" unique_id=509104380]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+columns = 2
+
+[node name="Label" type="Label" parent="TabContainer/Rendering/DebugView/GridContainer" unique_id=2020232256]
+layout_mode = 2
+text = "Debug View"
+
+[node name="DebugViewMode" type="OptionButton" parent="TabContainer/Rendering/DebugView/GridContainer" unique_id=1215627660]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 29
+popup/item_0/text = "Disabled"
+popup/item_0/id = 0
+popup/item_1/text = "Unshaded"
+popup/item_1/id = 1
+popup/item_2/text = "Lighting"
+popup/item_2/id = 2
+popup/item_3/text = "Overdraw"
+popup/item_3/id = 3
+popup/item_4/text = "Wireframe"
+popup/item_4/id = 4
+popup/item_5/text = "Normal"
+popup/item_5/id = 5
+popup/item_6/text = "Voxel GI Albedo"
+popup/item_6/id = 6
+popup/item_7/text = "Voxel GI Lighting"
+popup/item_7/id = 7
+popup/item_8/text = "Voxel GI Emission"
+popup/item_8/id = 8
+popup/item_9/text = "Shadow Atlas"
+popup/item_9/id = 9
+popup/item_10/text = "Directional Shadow Atlas"
+popup/item_10/id = 10
+popup/item_11/text = "Scene Luminance"
+popup/item_11/id = 11
+popup/item_12/text = "SSAO"
+popup/item_12/id = 12
+popup/item_13/text = "SSIL"
+popup/item_13/id = 13
+popup/item_14/text = "PSSM Splits"
+popup/item_14/id = 14
+popup/item_15/text = "Decal Atlas"
+popup/item_15/id = 15
+popup/item_16/text = "SDFGI"
+popup/item_16/id = 16
+popup/item_17/text = "SDFGI Probes"
+popup/item_17/id = 20
+popup/item_18/text = "GI Buffer"
+popup/item_18/id = 18
+popup/item_19/text = "Disable LOD"
+popup/item_19/id = 19
+popup/item_20/text = "Cluster Omni Lights"
+popup/item_20/id = 20
+popup/item_21/text = "Cluster Spot Lights"
+popup/item_21/id = 21
+popup/item_22/text = "Cluster Decals"
+popup/item_22/id = 22
+popup/item_23/text = "Cluster Reflection Probes"
+popup/item_23/id = 23
+popup/item_24/text = "Cluster Area Lights"
+popup/item_24/id = 27
+popup/item_25/text = "Area Light Atlas"
+popup/item_25/id = 28
+popup/item_26/text = "Occluders"
+popup/item_26/id = 24
+popup/item_27/text = "Motion Vectors"
+popup/item_27/id = 25
+popup/item_28/text = "Internal Buffer"
+popup/item_28/id = 26
+
+[node name="Cheats" type="VBoxContainer" parent="TabContainer" unique_id=797341500]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Perma" type="PanelContainer" parent="TabContainer/Cheats" unique_id=2145194132]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_l4guh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Cheats/Perma" unique_id=1577599390]
+layout_mode = 2
+
+[node name="16Padding2" type="Control" parent="TabContainer/Cheats/Perma/VBoxContainer" unique_id=879978532]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Cheats/Perma/VBoxContainer" unique_id=783415016]
+layout_mode = 2
+
+[node name="16Padding" type="Control" parent="TabContainer/Cheats/Perma/VBoxContainer/HBoxContainer" unique_id=389232603]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Freecam" type="CheckBox" parent="TabContainer/Cheats/Perma/VBoxContainer/HBoxContainer" unique_id=676072826]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Freecam"
+
+[node name="16Padding3" type="Control" parent="TabContainer/Cheats/Perma/VBoxContainer/HBoxContainer" unique_id=890996359]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Godmode" type="CheckBox" parent="TabContainer/Cheats/Perma/VBoxContainer/HBoxContainer" unique_id=1389203364]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Godmode"
+
+[node name="16Padding2" type="Control" parent="TabContainer/Cheats/Perma/VBoxContainer/HBoxContainer" unique_id=1300428064]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="TabContainer/Cheats/Perma/VBoxContainer" unique_id=2140579512]
+layout_mode = 2
+
+[node name="16Padding" type="Control" parent="TabContainer/Cheats/Perma/VBoxContainer/HBoxContainer2" unique_id=1155547459]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="TPX" type="SpinBox" parent="TabContainer/Cheats/Perma/VBoxContainer/HBoxContainer2" unique_id=903671549]
+unique_name_in_owner = true
+layout_mode = 2
+step = 0.1
+allow_greater = true
+prefix = "X"
+
+[node name="TPY" type="SpinBox" parent="TabContainer/Cheats/Perma/VBoxContainer/HBoxContainer2" unique_id=603148437]
+unique_name_in_owner = true
+layout_mode = 2
+step = 0.1
+allow_greater = true
+prefix = "Y"
+
+[node name="TPZ" type="SpinBox" parent="TabContainer/Cheats/Perma/VBoxContainer/HBoxContainer2" unique_id=2134935210]
+unique_name_in_owner = true
+layout_mode = 2
+step = 0.1
+allow_greater = true
+prefix = "Z"
+
+[node name="TP" type="Button" parent="TabContainer/Cheats/Perma/VBoxContainer/HBoxContainer2" unique_id=165098553]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Tp"
+
+[node name="16Padding2" type="Control" parent="TabContainer/Cheats/Perma/VBoxContainer/HBoxContainer2" unique_id=109382921]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="TabContainer/Cheats/Perma/VBoxContainer" unique_id=1719888959]
+layout_mode = 2
+
+[node name="16Padding" type="Control" parent="TabContainer/Cheats/Perma/VBoxContainer/HBoxContainer3" unique_id=1525552048]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Cheats/Perma/VBoxContainer/HBoxContainer3" unique_id=1342749917]
+layout_mode = 2
+text = "Level Select"
+
+[node name="SwitchLevelBox" type="OptionButton" parent="TabContainer/Cheats/Perma/VBoxContainer/HBoxContainer3" unique_id=680050787]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+fit_to_longest_item = false
+
+[node name="SwitchLevelConfirm" type="Button" parent="TabContainer/Cheats/Perma/VBoxContainer/HBoxContainer3" unique_id=1647704669]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(59, 0)
+layout_mode = 2
+text = "Switch"
+
+[node name="16Padding2" type="Control" parent="TabContainer/Cheats/Perma/VBoxContainer/HBoxContainer3" unique_id=1614937760]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="16Padding" type="Control" parent="TabContainer/Cheats/Perma/VBoxContainer" unique_id=168433720]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Items" type="PanelContainer" parent="TabContainer/Cheats" unique_id=733175848]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_l4guh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Cheats/Items" unique_id=444240531]
+layout_mode = 2
+
+[node name="16Padding2" type="Control" parent="TabContainer/Cheats/Items/VBoxContainer" unique_id=1722993539]
+visible = false
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="TabContainer/Cheats/Items/VBoxContainer" unique_id=2116792326]
+layout_mode = 2
+text = "Items"
+horizontal_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="TabContainer/Cheats/Items/VBoxContainer" unique_id=1884085605]
+layout_mode = 2
+
+[node name="16Padding" type="Control" parent="TabContainer/Cheats/Items/VBoxContainer/HBoxContainer3" unique_id=1981273592]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Cheats/Items/VBoxContainer/HBoxContainer3" unique_id=1950138956]
+layout_mode = 2
+text = "Give"
+
+[node name="GiveItemBox" type="OptionButton" parent="TabContainer/Cheats/Items/VBoxContainer/HBoxContainer3" unique_id=441006551]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+fit_to_longest_item = false
+
+[node name="GiveItemCount" type="SpinBox" parent="TabContainer/Cheats/Items/VBoxContainer/HBoxContainer3" unique_id=381900711]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+min_value = 1.0
+value = 1.0
+rounded = true
+allow_greater = true
+select_all_on_focus = true
+
+[node name="GiveConfirm" type="Button" parent="TabContainer/Cheats/Items/VBoxContainer/HBoxContainer3" unique_id=758122808]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(59, 0)
+layout_mode = 2
+text = "Give"
+
+[node name="16Padding2" type="Control" parent="TabContainer/Cheats/Items/VBoxContainer/HBoxContainer3" unique_id=866670485]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="TabContainer/Cheats/Items/VBoxContainer" unique_id=1194942044]
+layout_mode = 2
+
+[node name="16Padding" type="Control" parent="TabContainer/Cheats/Items/VBoxContainer/HBoxContainer4" unique_id=827092636]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Cheats/Items/VBoxContainer/HBoxContainer4" unique_id=2054843566]
+layout_mode = 2
+text = "Clear"
+
+[node name="ClearItemBox" type="OptionButton" parent="TabContainer/Cheats/Items/VBoxContainer/HBoxContainer4" unique_id=1924756975]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+fit_to_longest_item = false
+item_count = 1
+popup/item_0/text = "All (amount doesnt apply)"
+popup/item_0/id = 0
+
+[node name="ClearItemCount" type="SpinBox" parent="TabContainer/Cheats/Items/VBoxContainer/HBoxContainer4" unique_id=639555118]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+rounded = true
+allow_greater = true
+select_all_on_focus = true
+
+[node name="ClearConfirm" type="Button" parent="TabContainer/Cheats/Items/VBoxContainer/HBoxContainer4" unique_id=291489474]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(59, 0)
+layout_mode = 2
+text = "Clear"
+
+[node name="16Padding2" type="Control" parent="TabContainer/Cheats/Items/VBoxContainer/HBoxContainer4" unique_id=588655147]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="16Padding" type="Control" parent="TabContainer/Cheats/Items/VBoxContainer" unique_id=607397277]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Achievements" type="PanelContainer" parent="TabContainer/Cheats" unique_id=301568699]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_l4guh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Cheats/Achievements" unique_id=1860268986]
+layout_mode = 2
+
+[node name="16Padding2" type="Control" parent="TabContainer/Cheats/Achievements/VBoxContainer" unique_id=401088681]
+visible = false
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="TabContainer/Cheats/Achievements/VBoxContainer" unique_id=92002194]
+layout_mode = 2
+text = "Achievements"
+horizontal_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="TabContainer/Cheats/Achievements/VBoxContainer" unique_id=514214508]
+layout_mode = 2
+
+[node name="16Padding" type="Control" parent="TabContainer/Cheats/Achievements/VBoxContainer/HBoxContainer3" unique_id=341133135]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Cheats/Achievements/VBoxContainer/HBoxContainer3" unique_id=882682907]
+layout_mode = 2
+text = "Give"
+
+[node name="GiveAchievementBox" type="OptionButton" parent="TabContainer/Cheats/Achievements/VBoxContainer/HBoxContainer3" unique_id=1924860559]
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+fit_to_longest_item = false
+
+[node name="GiveConfirm" type="Button" parent="TabContainer/Cheats/Achievements/VBoxContainer/HBoxContainer3" unique_id=870232734]
+custom_minimum_size = Vector2(59, 0)
+layout_mode = 2
+text = "Give"
+
+[node name="16Padding2" type="Control" parent="TabContainer/Cheats/Achievements/VBoxContainer/HBoxContainer3" unique_id=1499198656]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="TabContainer/Cheats/Achievements/VBoxContainer" unique_id=356067515]
+layout_mode = 2
+
+[node name="16Padding" type="Control" parent="TabContainer/Cheats/Achievements/VBoxContainer/HBoxContainer4" unique_id=1673402107]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Cheats/Achievements/VBoxContainer/HBoxContainer4" unique_id=859420287]
+layout_mode = 2
+text = "Clear"
+
+[node name="ClearAchievementBox" type="OptionButton" parent="TabContainer/Cheats/Achievements/VBoxContainer/HBoxContainer4" unique_id=290701397]
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+fit_to_longest_item = false
+
+[node name="ClearConfirm" type="Button" parent="TabContainer/Cheats/Achievements/VBoxContainer/HBoxContainer4" unique_id=942964803]
+custom_minimum_size = Vector2(59, 0)
+layout_mode = 2
+text = "Clear"
+
+[node name="16Padding2" type="Control" parent="TabContainer/Cheats/Achievements/VBoxContainer/HBoxContainer4" unique_id=269871643]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="16Padding" type="Control" parent="TabContainer/Cheats/Achievements/VBoxContainer" unique_id=1534175245]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2

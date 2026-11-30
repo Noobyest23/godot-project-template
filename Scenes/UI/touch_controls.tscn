@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://c6v2n7toucho1"]
+
+[ext_resource type="Script" path="res://Scripts/Mobile/Touch/touch_controls.gd" id="1_touch_root"]
+[ext_resource type="Script" path="res://Scripts/Mobile/safe_area_container.gd" id="2_safe_area"]
+[ext_resource type="Script" path="res://Scripts/Mobile/Touch/touch_button.gd" id="4_button"]
+[ext_resource type="Script" path="res://Scripts/Mobile/Touch/touch_swipe_zone.gd" id="5_swipe"]
+[ext_resource type="Texture2D" path="res://addons/at-icons/node/pause.svg" id="6_pause_icon"]
+[ext_resource type="Texture2D" path="res://addons/at-icons/node/speech_bubble.svg" id="7_chat_icon"]
+[ext_resource type="Texture2D" path="res://addons/at-icons/node/arrow_up.svg" id="8_jump_icon"]
+[ext_resource type="Texture2D" path="res://addons/at-icons/node/hand.svg" id="9_interact_icon"]
+[ext_resource type="Texture2D" path="res://addons/at-icons/node/lightning_bolt.svg" id="10_sprint_icon"]
+[ext_resource type="Texture2D" path="res://addons/at-icons/node/arrow_down_arrow_up.svg" id="11_crouch_icon"]
+
+[node name="TouchControls" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_touch_root")
+
+[node name="SafeAreaContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_safe_area")
+
+[node name="SwipeZone" type="Control" parent="SafeAreaContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+script = ExtResource("5_swipe")
+
+[node name="ControlsOverlay" type="Control" parent="SafeAreaContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="SafeAreaContainer/ControlsOverlay"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -186.0
+offset_right = 196.0
+offset_bottom = -26.0
+grow_vertical = 0
+joystick_mode = 0
+joystick_size = 120.0
+tip_size = 50.0
+deadzone_ratio = 0.1
+clampzone_ratio = 1.0
+action_left = &"Move Left"
+action_right = &"Move Right"
+action_up = &"Move Forward"
+action_down = &"Move Backward"
+
+[node name="TopLeftButtons" type="HBoxContainer" parent="SafeAreaContainer/ControlsOverlay"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 120.0
+offset_bottom = 68.0
+theme_override_constants/separation = 12
+
+[node name="MenuButton" type="Control" parent="SafeAreaContainer/ControlsOverlay/TopLeftButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+script = ExtResource("4_button")
+action_name = "pause_menu_open"
+icon = ExtResource("6_pause_icon")
+button_radius = 22.0
+icon_size = Vector2(20, 20)
+
+[node name="ChatButton" type="Control" parent="SafeAreaContainer/ControlsOverlay/TopLeftButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+script = ExtResource("4_button")
+action_name = "Open Chat"
+icon = ExtResource("7_chat_icon")
+button_radius = 22.0
+icon_size = Vector2(20, 20)
+
+[node name="ActionCluster" type="Control" parent="SafeAreaContainer/ControlsOverlay"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -220.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="JumpButton" type="Control" parent="SafeAreaContainer/ControlsOverlay/ActionCluster"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -76.0
+offset_top = -76.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("4_button")
+action_name = "Jump"
+icon = ExtResource("8_jump_icon")
+button_radius = 36.0
+icon_size = Vector2(32, 32)
+
+[node name="InteractButton" type="Control" parent="SafeAreaContainer/ControlsOverlay/ActionCluster"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -68.0
+offset_right = -94.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("4_button")
+action_name = "Interact"
+icon = ExtResource("9_interact_icon")
+button_radius = 28.0
+icon_size = Vector2(24, 24)
+
+[node name="SprintButton" type="Control" parent="SafeAreaContainer/ControlsOverlay/ActionCluster"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -66.0
+offset_top = -148.0
+offset_right = -16.0
+offset_bottom = -98.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("4_button")
+action_name = "Sprint"
+icon = ExtResource("10_sprint_icon")
+button_radius = 25.0
+icon_size = Vector2(22, 22)
+
+[node name="CrouchButton" type="Control" parent="SafeAreaContainer/ControlsOverlay/ActionCluster"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -136.0
+offset_top = -134.0
+offset_right = -90.0
+offset_bottom = -88.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("4_button")
+action_name = "Crouch"
+icon = ExtResource("11_crouch_icon")
+button_radius = 23.0
+icon_size = Vector2(20, 20)

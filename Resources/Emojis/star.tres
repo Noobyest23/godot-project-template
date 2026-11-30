@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://bt4nmdgiu63f1"]
+
+[ext_resource type="Texture2D" uid="uid://blewgb38bir1a" path="res://Resources/Emojis/Emoji spritesheet.png" id="1_fwphm"]
+
+[resource]
+atlas = ExtResource("1_fwphm")
+region = Rect2(64, 320, 32, 32)

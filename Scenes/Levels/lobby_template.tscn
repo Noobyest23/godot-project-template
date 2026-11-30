@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://ci8uyd2qjssaa"]
+
+[ext_resource type="Script" uid="uid://do6loxuoyhkmb" path="res://Scripts/Utils/player_spawner.gd" id="1_ujysc"]
+[ext_resource type="PackedScene" uid="uid://dkkybmdud0qsg" path="res://Scenes/fps_controller_template.tscn" id="2_ja33w"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ujysc"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ja33w"]
+sky_material = SubResource("ProceduralSkyMaterial_ujysc")
+
+[sub_resource type="Environment" id="Environment_ds5ja"]
+background_mode = 2
+sky = SubResource("Sky_ja33w")
+glow_enabled = true
+
+[node name="Lobby Template" type="Node3D" unique_id=1152311]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1244744852]
+environment = SubResource("Environment_ds5ja")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2054536839]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Instances" type="Node3D" parent="." unique_id=838408949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9016155, 0)
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=339026447]
+spawn_path = NodePath("../Instances")
+script = ExtResource("1_ujysc")
+player_scene = ExtResource("2_ja33w")
+spawn_parent = NodePath("../Instances")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1607233252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25170898, 0)
+use_collision = true
+size = Vector3(45, 0.497, 45)

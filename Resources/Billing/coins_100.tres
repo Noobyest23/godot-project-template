@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="IAPProduct" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Android/Billing/iap_product.gd" id="1_product"]
+
+[resource]
+script = ExtResource("1_product")
+id = "coins_100"
+product_type = 0
+title = "100 Gold Coins"
+description = "A bag of 100 shiny gold coins for upgrades and unlocks."
+default_price = "$0.99"
+consumable_amount = 100

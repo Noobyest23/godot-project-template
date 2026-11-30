@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://wtrlnj25251n"]
+
+[ext_resource type="Script" uid="uid://bllv6kqge8wsb" path="res://Scripts/Actor/Player/TopDownController/top_down_controller.gd" id="1_jp777"]
+[ext_resource type="Texture2D" uid="uid://dwdba0j101xbf" path="res://icon.svg" id="2_lffou"]
+[ext_resource type="Script" uid="uid://donx66umw1rl7" path="res://Scripts/Utils/ui_layer.gd" id="3_hh6vu"]
+[ext_resource type="PackedScene" uid="uid://weyxgoodb1br" path="res://Scenes/UI/objective_ui.tscn" id="4_f62n7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ccjeu"]
+size = Vector2(120, 124)
+
+[node name="Actor2D" type="CharacterBody2D" unique_id=1676804214]
+motion_mode = 1
+script = ExtResource("1_jp777")
+friction = 50.0
+metadata/_custom_type_script = "uid://c7cv0p35nw5hg"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=131119087]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_ccjeu")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=105069536]
+texture = ExtResource("2_lffou")
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=698355540]
+script = ExtResource("3_hh6vu")
+active_layer = true
+metadata/_custom_type_script = "uid://donx66umw1rl7"
+
+[node name="Objective_UI" parent="UILayer" unique_id=1795291747 instance=ExtResource("4_f62n7")]

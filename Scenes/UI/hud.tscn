@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://ro0pafvdwj81"]
+
+[ext_resource type="Script" path="res://Scripts/UI/hud.gd" id="1_hudsc"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/touch_controls.tscn" id="2_touchsc"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/inventory_ui.tscn" id="3_invui"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_bg"]
+bg_color = Color(0.12, 0.12, 0.12, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_fill"]
+bg_color = Color(0.85, 0.2, 0.2, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stamina_fill"]
+bg_color = Color(0.2, 0.65, 0.9, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_obj_bg"]
+bg_color = Color(0.08, 0.08, 0.08, 0.65)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="HUD" type="Control" node_paths=PackedStringArray("health_bar", "health_label", "stamina_bar", "stamina_label", "objective_container", "objective_title_label", "objective_desc_label", "objective_progress_bar", "inventory_ui")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hudsc")
+health_bar = NodePath("VBoxBottomLeft/HealthBar")
+health_label = NodePath("VBoxBottomLeft/HealthBar/HealthLabel")
+stamina_bar = NodePath("VBoxBottomLeft/StaminaBar")
+stamina_label = NodePath("VBoxBottomLeft/StaminaBar/StaminaLabel")
+objective_container = NodePath("ObjectivePanel")
+objective_title_label = NodePath("ObjectivePanel/Margin/VBox/ObjTitle")
+objective_desc_label = NodePath("ObjectivePanel/Margin/VBox/ObjDesc")
+objective_progress_bar = NodePath("ObjectivePanel/Margin/VBox/ObjProgress")
+inventory_ui = NodePath("InventoryUI")
+
+[node name="VBoxBottomLeft" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -80.0
+offset_right = 260.0
+offset_bottom = -24.0
+grow_vertical = 0
+theme_override_constants/separation = 6
+
+[node name="HealthBar" type="ProgressBar" parent="VBoxBottomLeft"]
+custom_minimum_size = Vector2(236, 22)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_health_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_health_fill")
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="VBoxBottomLeft/HealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StaminaBar" type="ProgressBar" parent="VBoxBottomLeft"]
+custom_minimum_size = Vector2(236, 14)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_health_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_stamina_fill")
+value = 100.0
+show_percentage = false
+
+[node name="StaminaLabel" type="Label" parent="VBoxBottomLeft/StaminaBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 10
+text = "100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ObjectivePanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 110.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_obj_bg")
+
+[node name="Margin" type="MarginContainer" parent="ObjectivePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="ObjectivePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ObjTitle" type="Label" parent="ObjectivePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Current Objective"
+
+[node name="ObjDesc" type="Label" parent="ObjectivePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Objective description details..."
+autowrap_mode = 2
+
+[node name="ObjProgress" type="ProgressBar" parent="ObjectivePanel/Margin/VBox"]
+visible = false
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+show_percentage = false
+
+[node name="TouchControls" parent="." instance=ExtResource("2_touchsc")]
+layout_mode = 1
+
+[node name="InventoryUI" parent="." instance=ExtResource("3_invui")]
+visible = false
+layout_mode = 1

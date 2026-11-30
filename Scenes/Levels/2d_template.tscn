@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://yriju6t4ex0p"]
+
+[ext_resource type="Texture2D" uid="uid://dwdba0j101xbf" path="res://icon.svg" id="1_fg6kh"]
+
+[node name="Game" type="Node2D" unique_id=1628691457]
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1569602807]
+position = Vector2(925, 220)
+texture = ExtResource("1_fg6kh")

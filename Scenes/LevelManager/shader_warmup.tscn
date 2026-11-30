@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://bwm8u8k7warm1"]
+
+[ext_resource type="Material" uid="uid://dbbfy2o04n5sx" path="res://Resources/Materials/Prototype.tres" id="1_proto"]
+[ext_resource type="Shader" uid="uid://gq0bsfndul7e" path="res://Shaders/gamma_screen_shader.gdshader" id="2_gamma"]
+
+[sub_resource type="Environment" id="Environment_warmup"]
+background_mode = 1
+tonemap_mode = 1
+glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.05
+
+[sub_resource type="SphereMesh" id="SphereMesh_sphere"]
+radius = 0.1
+height = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_box"]
+size = Vector3(0.15, 0.15, 0.15)
+
+[sub_resource type="QuadMesh" id="QuadMesh_quad"]
+size = Vector2(0.2, 0.2)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_warmup"]
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_particle_pass"]
+size = Vector3(0.05, 0.05, 0.05)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gamma_warmup"]
+shader = ExtResource("2_gamma")
+shader_parameter/gamma = 1.0
+
+[node name="ShaderWarmupScene" type="Node3D"]
+
+[node name="WarmupCamera3D" type="Camera3D" parent="."]
+current = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 2, 0)
+shadow_enabled = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1)
+omni_range = 8.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_warmup")
+
+[node name="DummySphere" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, -1.5)
+material_override = ExtResource("1_proto")
+mesh = SubResource("SphereMesh_sphere")
+
+[node name="DummyBox" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
+material_override = ExtResource("1_proto")
+mesh = SubResource("BoxMesh_box")
+
+[node name="DummyQuad" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, -1.5)
+material_override = ExtResource("1_proto")
+mesh = SubResource("QuadMesh_quad")
+
+[node name="DummyParticles3D" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, -1.5)
+amount = 4
+process_material = SubResource("ParticleProcessMaterial_warmup")
+draw_pass_1 = SubResource("BoxMesh_particle_pass")
+
+[node name="WarmupCanvasLayer" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="ScreenShaderRect" type="ColorRect" parent="WarmupCanvasLayer"]
+material = SubResource("ShaderMaterial_gamma_warmup")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

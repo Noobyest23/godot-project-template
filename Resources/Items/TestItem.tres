@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://t47jredd6emd"]
+
+[ext_resource type="Texture2D" uid="uid://vsf4taxdg353" path="res://Sprites/emojis/emoji style ui/weather/Weather_Icons_Big.png" id="1_bl7q7"]
+[ext_resource type="Script" uid="uid://cuufw6xvhmvoh" path="res://Scripts/Inventory/inv_item.gd" id="1_mcdq0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcdq0"]
+atlas = ExtResource("1_bl7q7")
+region = Rect2(245, 53, 38, 38)
+
+[resource]
+script = ExtResource("1_mcdq0")
+icon = SubResource("AtlasTexture_mcdq0")
+name = "TestItem"
+description = "this is a test item :]"
+metadata/_custom_type_script = "uid://cuufw6xvhmvoh"

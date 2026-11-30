@@ -1,0 +1,7 @@
+Images & Textures
+Chat Emojis - Sprout Lands UI Pack, https://cupnooble.itch.io
+Input Prompts - Kenney Input Prompts, https://kenney.nl
+Prototype Textures - Kenney Prototype Textures, https://kenney.nl
+
+Code - Templates & Plugins
+Google Play Game Services for Godot - Jacob Ibáñez Sánchez, https://store.godotengine.org

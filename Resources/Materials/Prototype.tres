@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dbbfy2o04n5sx"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4f52k"]
+load_path = "res://.godot/imported/texture_02.svg-be91557cba9833f6c00bd4e20a539106.s3tc.ctex"
+
+[resource]
+albedo_texture = SubResource("CompressedTexture2D_4f52k")
+metallic = 1.0
+uv1_triplanar = true

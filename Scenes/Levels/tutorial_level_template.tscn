@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://to44f1jgb7mg"]
+
+[ext_resource type="PackedScene" uid="uid://wtrlnj25251n" path="res://Scenes/godobot.tscn" id="1_eo5rp"]
+[ext_resource type="Script" uid="uid://behaxd5rxj1b0" path="res://Scripts/Objective/Objective/location_objective.gd" id="2_aa02k"]
+[ext_resource type="Script" uid="uid://38ok164o2gfj" path="res://Scripts/Objective/rewards/chain_reward.gd" id="3_5l88q"]
+[ext_resource type="Texture2D" uid="uid://dwdba0j101xbf" path="res://icon.svg" id="3_susjr"]
+[ext_resource type="Script" uid="uid://dhkvv5c10apc8" path="res://Scripts/Objective/Objective/objective.gd" id="5_widq3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ccjeu"]
+size = Vector2(20, 167)
+
+[node name="tutorial_level_template" type="Node2D" unique_id=715224917]
+
+[node name="Actor2D" parent="." unique_id=1676804214 instance=ExtResource("1_eo5rp")]
+position = Vector2(284, 183)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1695756713]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=855380536]
+position = Vector2(18, 179)
+shape = SubResource("RectangleShape2D_ccjeu")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=12723234]
+position = Vector2(153, -66.99999)
+rotation = 1.2062584
+shape = SubResource("RectangleShape2D_ccjeu")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=993817126]
+position = Vector2(581, -36)
+rotation = 2.1501608
+shape = SubResource("RectangleShape2D_ccjeu")
+
+[node name="LocationObjective" type="Node" parent="." unique_id=8613989 node_paths=PackedStringArray("target_node")]
+script = ExtResource("2_aa02k")
+target_node = NodePath("../Icon")
+threshold = 100.0
+title = "Reach the pissdot"
+desc = "He welcomes you"
+start_current = true
+metadata/_custom_type_script = "uid://behaxd5rxj1b0"
+
+[node name="ChainReward" type="Node" parent="LocationObjective" unique_id=1113614909 node_paths=PackedStringArray("next")]
+script = ExtResource("3_5l88q")
+next = NodePath("../../Objective")
+metadata/_custom_type_script = "uid://38ok164o2gfj"
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=402424441]
+modulate = Color(1, 1, 0.42352942, 1)
+position = Vector2(913, 314)
+rotation = 0.4704291
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_susjr")
+
+[node name="Objective" type="Node" parent="." unique_id=768760882]
+script = ExtResource("5_widq3")
+title = "good job dipshit"
+desc = "you did itw"
+metadata/_custom_type_script = "uid://dhkvv5c10apc8"

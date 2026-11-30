@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://h8pw84h7gajw"]
+
+[ext_resource type="Script" uid="uid://cnvojmy7usuhj" path="res://Scripts/PauseMenu/gamma_overlay.gd" id="1_frav5"]
+[ext_resource type="Shader" uid="uid://gq0bsfndul7e" path="res://Shaders/gamma_screen_shader.gdshader" id="1_lsaf4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pilo6"]
+shader = ExtResource("1_lsaf4")
+shader_parameter/gamma = 1.0
+
+[node name="GammaOverlay" type="CanvasLayer" unique_id=348273009]
+layer = 100
+script = ExtResource("1_frav5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=876831464]
+material = SubResource("ShaderMaterial_pilo6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

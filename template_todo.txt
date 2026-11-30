@@ -1,0 +1,143 @@
+# ==============================================================================
+# Godot Project Template - Roadmap & TODO List
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Performance, Shaders & Rendering (Original Priority)
+# ------------------------------------------------------------------------------
+- [X] Precompile expensive shaders & mitigate pipeline compilation stutter
+  - [X] Enable and configure `shader_baker` in export presets (`export_presets.cfg`)
+  - [X] Implement a shader warm-up scene / dummy mesh rendering pass during the `LevelManager` loading screen
+  - [X] Preload & cache expensive materials (e.g., custom screen shaders like `gamma_screen_shader.gdshader`, volumetric fog materials)
+  - [X] Test and benchmark shader compilation times and frame drops across target platforms (Linux, Android)
+  - [X] Add fallback rendering profiles for low-end mobile devices (Compatibility renderer vs Forward+)
+
+# ------------------------------------------------------------------------------
+# 2. Platform Integration & Mobile / Android (Original Priority)
+# ------------------------------------------------------------------------------
+- [X] Integrate Google Play Games SDK & Android Services
+  - [X] Set up Godot Android export plugin for Google Play Games Services (GPGS)
+  - [X] Authentication: Implement Google Play silent sign-in and account linking
+  - [X] Cloud Saves: Synchronize `SaveManager` data with Google Play Saved Games
+  - [X] Achievements & Leaderboards: Add GPGS achievement unlock and score reporting wrappers
+  - [X] In-App Reviews & Updates: Prompt for app ratings and check for mandatory updates
+  - [X] Google Play Billing (IAP): Set up product catalog and purchase verification scaffold
+- [X] Android Mobile Polish & OS Lifecycle
+  - [X] Handle Android back button navigation stack (Pause menu -> Settings -> Exit confirmation)
+  - [X] Implement app pause/resume lifecycle callbacks (suspend audio/network on minimize)
+  - [X] Dynamic safe-area insets handling for camera notches and display cutouts
+  - [X] Touch Controls: Add on-screen action buttons (Jump, Interact, Chat/Menu) alongside `VirtualJoystick`
+  - [X] Android Keystore & build automation setup guide for release exports
+
+# ------------------------------------------------------------------------------
+# 3. Bug Fixes & Immediate Codebase Cleanups
+# ------------------------------------------------------------------------------
+- [X] Fix `Scripts/Actor/Player/TopDownController/top_down_controller.gd`:
+  - Correct typos in action bindings: `"Move Forword"` -> `"Move Forward"`, `"Move Backword"` -> `"Move Backward"`
+- [X] Fix `Scripts/Projectile/projectile_3d.gd`:
+  - Fix method signature: change `_on_body_entered(body: Node2D)` to `body: Node3D`
+  - Safely query damage component using `body.get_node_or_null("Damageable")` instead of hard `get_node()`
+- [-] Resolve `TreeRefs.gd` TODO: // This todo exists for after a project inherits this template
+  - Strong-type `player` or establish a unified base class/interface for both `Actor2D` and `Actor3D`
+- [=] Implement `Scripts/Singleton/signal_bus.gd`: // Removed signal bus
+  - Centralize decoupled global signals (`player_spawned`, `player_died`, `objective_completed`, `level_changed`, `toast_requested`)
+- [X] Decouple `Scripts/Inventory/networked_inv.gd`:
+  - Remove hardcoded `load("res://player_inv.tres")` and replace with dynamic per-player inventory path or export variable
+- [X] Clean up temporary editor files:
+  - Remove orphaned `Scenes/PauseMenu/pause_menu.tscn1024353294.tmp`
+
+# ------------------------------------------------------------------------------
+# 4. Networking & Multiplayer
+# ------------------------------------------------------------------------------
+- [X] Network reliability and error handling
+  - [X] Graceful client disconnect handling and host drop/kick popups
+  - [X] Connection timeout / reconnect attempts for spotty LAN/WiFi connections
+  - [X] Host migration or safe room teardown when host leaves
+- [X] Gameplay synchronization
+  - [X] Network ping / RTT / packet loss indicators in lobby and debug overlay
+- [X] Dedicated Server & Headless Support
+  - [X] Support `--headless` CLI flag with auto-hosting on specified port
+  - [X] Configurable server tickrate and maximum player caps via config file
+- [X] Direct Wifi Connections
+
+# ------------------------------------------------------------------------------
+# 5. Input System & Accessibility
+# ------------------------------------------------------------------------------
+- [X] Rebinding improvements in `PauseMenu`
+  - [X] Keybind conflict detection (warn user if key is already bound to another action)
+  - [X] "Reset to Defaults" button for keyboard and gamepad bindings
+  - [X] Mouse invert toggles (Invert X / Invert Y) in settings
+  - [X] Mouse sensitivity slider scaling and direct numerical input
+- [X] Gamepad & Haptics
+  - [X] Controller vibration/rumble support (`Input.start_joy_vibration`): gameplay hooks on damage, interact, jump, dash
+  - [X] Focus memory: Restore focused button when switching tabs or closing submenus
+  - [X] Hot-plugging notification: Show UI toast when gamepad is connected/disconnected
+
+# ------------------------------------------------------------------------------
+# 6. Audio Architecture
+# ------------------------------------------------------------------------------
+- [X] Music & Ambience Manager
+  - [X] Global BGM player with smooth cross-fading between tracks and scenes
+  - [X] Dynamic music state switching (e.g., ambient -> combat -> victory)
+- [X] Sound Effects (SFX) Pooling
+  - [X] Audio pool helper to prevent audio clipping or node creation spam for 2D/3D one-shots
+  - [X] Surface-based footstep audio system (different sounds for grass, metal, stone, wood)
+- [X] Audio Settings Polish
+  - [X] Add dedicated "UI" audio bus for button clicks and menu sounds
+
+# ------------------------------------------------------------------------------
+# 7. Save & Persistence System
+# ------------------------------------------------------------------------------
+- [X] Multi-slot Save System
+  - [X] Support multiple save slots (Slot 1, Slot 2, Slot 3, AutoSave)
+  - [X] Metadata per save slot (timestamp, level name, playtime, preview screenshot)
+- [X] Save Integrity & Security
+  - [X] Add checksum/hash validation to prevent save corruption or manual tampering
+  - [X] Backup previous save file before overwriting (`.bak` fallback)
+  - [X] Safe JSON/Resource serialization versioning for future game updates
+
+# ------------------------------------------------------------------------------
+# 8. User Interface (UI), HUD & UX
+# ------------------------------------------------------------------------------
+- [X] In-game HUD Template
+  - [X] Health bar & shield/stamina meter bound to `Damageable` signals
+  - [X] On-screen objective tracker widget showing current active quest from `Objective` system
+  - [X] Crosshair overlay for `FPSController`
+- [X] Notification & Toast System
+  - [X] Non-intrusive toast popups ("Game Saved", "Player joined", "Objective Completed")
+- [X] Screen Transitions
+  - [X] Screen fade / wipe / dissolve transitions integrated into `LevelManager.switch_level()`
+- [X] Localization & Accessibility
+  - [X] Localization scaffold (CSV / PO translation files) hooked to Godot's `TranslationServer`
+  - [X] Language selection dropdown in `PauseMenu` Display/Gameplay tab
+  - [X] Accessibility settings: UI scale slider, colorblind filters, screen shake toggle/slider
+
+# ------------------------------------------------------------------------------
+# 9. Gameplay Components & Mechanics
+# ------------------------------------------------------------------------------
+- [X] Player Controllers
+  - [X] FPS Controller: Add sprint, crouch, jump buffering, and coyote time
+  - [X] Top-Down Controller: Add dodge-roll / dash mechanic and 8-way directional animations
+- [X] Interaction System
+  - [X] Unified interaction raycast / area trigger with context prompt ("Press [E] to Interact")
+  - [X] Integrate with `InputIconTranslater` to show controller/keyboard prompt dynamically
+- [X] In-game Achievement System
+  - [X] `Achievement` resource definition and `AchievementManager` with dynamic directory loading
+  - [X] Toaster notification integration (common & rare flair)
+  - [X] Debug UI cheat controls to grant and clear achievements
+- [X] Inventory UI
+  - [X] Grid-based inventory UI component with drag-and-drop / gamepad slot navigation
+  - [X] Item tooltip widget (displaying item icon, name, and multiline description)
+- [X] Spawners & Object Pooling
+  - [X] Add wave-based and timed interval spawning modes to `Spawner2D` / `Spawner3D`
+  - [X] Generic Node pool utility to reuse projectiles and effects without constant instantiate/free
+
+# ------------------------------------------------------------------------------
+# 10. Developer Tools & CI/CD
+# ------------------------------------------------------------------------------
+- [X] In-game Debug Overlay & Console (`debug_ui.tscn`)
+  - [X] Real-time performance monitors: FPS, frame time (ms), draw calls, VRAM, RAM peak, physics tick
+  - [X] Collapsible debug command console / cheats (teleport, god mode, spawn item, switch level, freecam)
+- [X] Build & Automation
+  - [X] GitHub Actions / CI workflow to automatically export and package Linux, Windows, and Android builds
+  - [X] Project documentation / template guide explaining architecture and how to fork for new projects

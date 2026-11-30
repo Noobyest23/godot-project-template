@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://ddgtpfk2it18n"]
+
+[ext_resource type="Script" uid="uid://cc3lxqxjk6bgg" path="res://Scripts/LevelManager/level_manager.gd" id="1_wowpa"]
+[ext_resource type="PackedScene" uid="uid://m41ro7mnj2kc" path="res://Scenes/Levels/main_menu.tscn" id="2_1l0tm"]
+[ext_resource type="Script" uid="uid://d08o8jidh08me" path="res://Scripts/Savable/global_save.gd" id="3_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://c54ircx30ht06" path="res://Scenes/PauseMenu/pause_menu.tscn" id="4_v158k"]
+[ext_resource type="PackedScene" uid="uid://h8pw84h7gajw" path="res://Scenes/PauseMenu/gamma_overlay.tscn" id="5_h4fw4"]
+[ext_resource type="Script" uid="uid://donx66umw1rl7" path="res://Scripts/Utils/ui_layer.gd" id="6_1l0tm"]
+[ext_resource type="Script" uid="uid://desos3jqq0451" path="res://Scripts/ParentEnvironment/parent_environment.gd" id="6_v158k"]
+[ext_resource type="PackedScene" uid="uid://whiuagodfnwy" path="res://Scenes/UI/toaster.tscn" id="8_h4fw4"]
+[ext_resource type="Script" uid="uid://bnuyxdo83ip5g" path="res://Scripts/Achievement/achievement_manager.gd" id="8_ldgsr"]
+[ext_resource type="PackedScene" uid="uid://e4v1bq0bupl6" path="res://Scenes/UI/debug_ui.tscn" id="9_ldgsr"]
+[ext_resource type="Script" uid="uid://c14ecy1xhpt0c" path="res://Scripts/Savable/save_debugger.gd" id="11_o5yvi"]
+[ext_resource type="PackedScene" uid="uid://cboverlay001" path="res://Scenes/PauseMenu/colorblind_overlay.tscn" id="12_cboverlay"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1l0tm"]
+bg_color = Color(0.08078333, 0.08078336, 0.08078327, 1)
+draw_center = false
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 12.0
+expand_margin_top = 12.0
+expand_margin_right = 12.0
+expand_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v158k"]
+bg_color = Color(0.41162837, 0.57560974, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Environment" id="Environment_wrm1d"]
+background_mode = 1
+tonemap_mode = 1
+glow_enabled = true
+volumetric_fog_density = 0.2167
+
+[node name="Game" type="Node" unique_id=696348127]
+
+[node name="LevelManager" type="Node" parent="." unique_id=1563473932 node_paths=PackedStringArray("progress_bar", "loading_screen", "loading_label")]
+script = ExtResource("1_wowpa")
+progress_bar = NodePath("LoadingScreen/ProgressBar")
+loading_screen = NodePath("LoadingScreen")
+loading_label = NodePath("LoadingScreen/Label")
+metadata/_custom_type_script = "uid://cc3lxqxjk6bgg"
+
+[node name="MainMenu" parent="LevelManager" unique_id=2144810920 instance=ExtResource("2_1l0tm")]
+next_level = "uid://c7va4gkfbrm07"
+
+[node name="LoadingScreen" type="CanvasLayer" parent="LevelManager" unique_id=1428879822]
+layer = 50
+script = ExtResource("6_1l0tm")
+capture_mouse = true
+metadata/_custom_type_script = "uid://donx66umw1rl7"
+
+[node name="ColorRect" type="ColorRect" parent="LevelManager/LoadingScreen" unique_id=833936471]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03137255, 0.11372549, 0.14117648, 1)
+
+[node name="Label" type="Label" parent="LevelManager/LoadingScreen" unique_id=1236007870]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Loading..."
+
+[node name="ProgressBar" type="ProgressBar" parent="LevelManager/LoadingScreen" unique_id=1979251048]
+custom_minimum_size = Vector2(350, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 62.0
+offset_right = 20.0
+offset_bottom = 102.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_1l0tm")
+theme_override_styles/fill = SubResource("StyleBoxFlat_v158k")
+max_value = 1.0
+value = 0.5
+
+[node name="GlobalSave" type="Node" parent="." unique_id=196046479]
+script = ExtResource("3_1l0tm")
+
+[node name="GammaOverlay" parent="GlobalSave" unique_id=348273009 instance=ExtResource("5_h4fw4")]
+visible = false
+
+[node name="ColorblindOverlay" parent="GlobalSave" unique_id=1048458848 instance=ExtResource("12_cboverlay")]
+
+[node name="ParentEnvironment" type="WorldEnvironment" parent="GlobalSave" unique_id=453830973]
+environment = SubResource("Environment_wrm1d")
+script = ExtResource("6_v158k")
+
+[node name="UILayer" type="CanvasLayer" parent="GlobalSave" unique_id=781173578]
+visible = false
+script = ExtResource("6_1l0tm")
+metadata/_custom_type_script = "uid://donx66umw1rl7"
+
+[node name="PauseMenu" parent="GlobalSave/UILayer" unique_id=197683313 node_paths=PackedStringArray("gamma_2d_overlay", "world_environment") instance=ExtResource("4_v158k")]
+gamma_2d_overlay = NodePath("../../GammaOverlay")
+world_environment = NodePath("../../ParentEnvironment")
+
+[node name="AchievementManager" type="Node" parent="GlobalSave" unique_id=214881]
+script = ExtResource("8_ldgsr")
+
+[node name="TopLayer" type="CanvasLayer" parent="." unique_id=2095646056]
+layer = 100
+
+[node name="Toaster" parent="TopLayer" unique_id=1276652884 instance=ExtResource("8_h4fw4")]
+
+[node name="DebugUI" parent="TopLayer" unique_id=113433221 instance=ExtResource("9_ldgsr")]
+visible = false
+
+[node name="SaveDebugger" type="Node" parent="." unique_id=1903579572]
+script = ExtResource("11_o5yvi")
+metadata/_custom_type_script = "uid://c14ecy1xhpt0c"

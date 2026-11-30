@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Achievement" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://Sprites/kenney_game-icons/PNG/White/2x/medal1.png" id="1_icon"]
+[ext_resource type="Script" path="res://Scripts/Achievement/achievement.gd" id="2_script"]
+
+[resource]
+script = ExtResource("2_script")
+icon = ExtResource("1_icon")
+title = "First Steps"
+description = "Explore the template world for the first time."
+rare = false
+unlocked = false
+gpgs_id = "CgkI_mock_first_steps"
+incremental = false
+steps_required = 1
+current_steps = 0
