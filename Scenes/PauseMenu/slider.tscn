@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bxtognxt68tbi"]
+
+[node name="Slider" type="HBoxContainer" unique_id=2050348769]
+
+[node name="Control" type="Control" parent="." unique_id=560583901]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="." unique_id=2009458786]
+layout_mode = 2
+text = "Setting"
+
+[node name="HSlider" type="HSlider" parent="." unique_id=1302900542 groups=["SettingsOption"]]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
+max_value = 1.0
+step = 0.05
+tick_count = 1
+ticks_position = 3

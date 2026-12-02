@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bhuqaq7hgo1rv"]
+
+[node name="CheckBox" type="CheckButton" unique_id=115862978 groups=["SettingsOption"]]
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
+text = "Setting"

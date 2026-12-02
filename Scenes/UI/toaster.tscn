@@ -54,19 +54,19 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("PanelContainer:position")
+tracks/0/path = NodePath("CenterContainer:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-80, -80)]
+"values": [Vector2(0, -80)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("PanelContainer:modulate")
+tracks/1/path = NodePath("CenterContainer/PanelContainer:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -78,7 +78,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("GPUParticles2D:emitting")
+tracks/2/path = NodePath("CenterAnchor/GPUParticles2D:emitting")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -90,7 +90,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("PointLight2D:position")
+tracks/3/path = NodePath("CenterAnchor/PointLight2D:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -106,19 +106,19 @@ length = 4.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("PanelContainer:position")
+tracks/0/path = NodePath("CenterContainer:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.56666666, 0.9, 3.17, 4),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-80, -65), Vector2(-80, 27), Vector2(-80, 13), Vector2(-80, 13), Vector2(-80, -47)]
+"values": [Vector2(0, -81), Vector2(0, 27), Vector2(0, 13), Vector2(0, 13), Vector2(0, -47)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("PanelContainer:modulate")
+tracks/1/path = NodePath("CenterContainer/PanelContainer:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -134,19 +134,19 @@ length = 4.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("PanelContainer:position")
+tracks/0/path = NodePath("CenterContainer:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.56666666, 0.9, 3.17, 4),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-80, -65), Vector2(-80, 27), Vector2(-80, 13), Vector2(-80, 13), Vector2(-80, -47)]
+"values": [Vector2(0, -65), Vector2(0, 27), Vector2(0, 13), Vector2(0, 13), Vector2(0, -47)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("PanelContainer:modulate")
+tracks/1/path = NodePath("CenterContainer/PanelContainer:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -158,7 +158,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("GPUParticles2D:emitting")
+tracks/2/path = NodePath("CenterAnchor/GPUParticles2D:emitting")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -170,7 +170,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("PointLight2D:position")
+tracks/3/path = NodePath("CenterAnchor/PointLight2D:position")
 tracks/3/interp = 2
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -199,16 +199,22 @@ fill_to = Vector2(0.8, 0.2)
 
 [node name="Toaster" type="Control" unique_id=1276652884]
 layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 64.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("1_i7dfm")
+
+[node name="CenterAnchor" type="Control" parent="." unique_id=1928374655]
+layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 40.0
 grow_horizontal = 2
-script = ExtResource("1_i7dfm")
+mouse_filter = 2
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=424005742]
+[node name="GPUParticles2D" type="GPUParticles2D" parent="CenterAnchor" unique_id=424005742]
 position = Vector2(0, -58)
 emitting = false
 amount = 128
@@ -220,50 +226,54 @@ fixed_fps = 60
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_wcv17")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2018328774]
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = -100.0
-offset_right = 159.0
-offset_bottom = -52.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = ExtResource("2_eyjmc")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1590620751]
-layout_mode = 2
-
-[node name="Padding" type="Control" parent="PanelContainer/HBoxContainer" unique_id=2033224211]
-custom_minimum_size = Vector2(16, 0)
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/HBoxContainer" unique_id=1658896939]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 4
-texture = ExtResource("3_tcjkl")
-expand_mode = 1
-stretch_mode = 4
-
-[node name="Label" type="Label" parent="PanelContainer/HBoxContainer" unique_id=719354178]
-layout_mode = 2
-text = "Gamepad Connected!"
-
-[node name="Padding2" type="Control" parent="PanelContainer/HBoxContainer" unique_id=1124509460]
-custom_minimum_size = Vector2(16, 0)
-layout_mode = 2
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1870635225]
-libraries/ = SubResource("AnimationLibrary_h4fw4")
-
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=118047509]
+[node name="PointLight2D" type="PointLight2D" parent="CenterAnchor" unique_id=118047509]
 position = Vector2(0, -222)
 texture = SubResource("GradientTexture2D_wcv17")
 texture_scale = 4.85
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1928374656]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -80.0
+offset_bottom = -32.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=2018328774]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("2_eyjmc")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer" unique_id=1590620751]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Padding" type="Control" parent="CenterContainer/PanelContainer/HBoxContainer" unique_id=2033224211]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/PanelContainer/HBoxContainer" unique_id=1658896939]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_tcjkl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/HBoxContainer" unique_id=719354178]
+layout_mode = 2
+text = "Gamepad Connected!"
+
+[node name="Padding2" type="Control" parent="CenterContainer/PanelContainer/HBoxContainer" unique_id=1124509460]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1870635225]
+libraries/ = SubResource("AnimationLibrary_h4fw4")

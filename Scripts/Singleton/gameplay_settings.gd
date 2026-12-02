@@ -62,58 +62,6 @@ func get_screen_shake(base_amount: float = 1.0) -> float:
 		return 0.0
 	return base_amount * screen_shake_intensity
 
-const SETTINGS_PATH: String = "user://settings.cfg"
-var _loading_settings: bool = false
-
-func save_settings() -> void:
-	if _loading_settings:
-		return
-	var config = ConfigFile.new()
-	config.set_value("input", "look_sens_mouse", look_sens_mouse)
-	config.set_value("input", "look_sens_controller", look_sens_controller)
-	config.set_value("input", "invert_mouse_x", invert_mouse_x)
-	config.set_value("input", "invert_mouse_y", invert_mouse_y)
-	config.set_value("input", "invert_controller_x", invert_controller_x)
-	config.set_value("input", "invert_controller_y", invert_controller_y)
-	config.set_value("mobile", "touch_controls_mode", touch_controls_mode)
-	config.set_value("accessibility", "language", language)
-	config.set_value("accessibility", "ui_scale", ui_scale)
-	config.set_value("accessibility", "colorblind_mode", colorblind_mode)
-	config.set_value("accessibility", "colorblind_intensity", colorblind_intensity)
-	config.set_value("accessibility", "screen_shake_enabled", screen_shake_enabled)
-	config.set_value("accessibility", "screen_shake_intensity", screen_shake_intensity)
-	config.save(SETTINGS_PATH)
-
-func load_settings() -> void:
-	var config = ConfigFile.new()
-	var err = config.load(SETTINGS_PATH)
-	if err != OK:
-		return
-	_loading_settings = true
-	look_sens_mouse = config.get_value("input", "look_sens_mouse", look_sens_mouse)
-	look_sens_controller = config.get_value("input", "look_sens_controller", look_sens_controller)
-	invert_mouse_x = config.get_value("input", "invert_mouse_x", invert_mouse_x)
-	invert_mouse_y = config.get_value("input", "invert_mouse_y", invert_mouse_y)
-	invert_controller_x = config.get_value("input", "invert_controller_x", invert_controller_x)
-	invert_controller_y = config.get_value("input", "invert_controller_y", invert_controller_y)
-	touch_controls_mode = config.get_value("mobile", "touch_controls_mode", touch_controls_mode)
-	language = config.get_value("accessibility", "language", TranslationServer.get_locale())
-	ui_scale = config.get_value("accessibility", "ui_scale", 1.0)
-	colorblind_mode = config.get_value("accessibility", "colorblind_mode", 0)
-	colorblind_intensity = config.get_value("accessibility", "colorblind_intensity", 1.0)
-	screen_shake_enabled = config.get_value("accessibility", "screen_shake_enabled", true)
-	screen_shake_intensity = config.get_value("accessibility", "screen_shake_intensity", 1.0)
-	_loading_settings = false
-
-	# Apply loaded values
-	TranslationServer.set_locale(language)
-	var root = get_tree().root if get_tree() else null
-	if root and ui_scale != 1.0:
-		root.content_scale_factor = ui_scale
-	colorblind_mode_changed.emit(colorblind_mode)
-	colorblind_intensity_changed.emit(colorblind_intensity)
-	screen_shake_changed.emit(screen_shake_enabled, screen_shake_intensity)
-
 
 @export var test_strong_feedback: bool = false:
 	set(_a):
@@ -137,9 +85,21 @@ var active_joypad_device : int = -1:
 
 var gamepad_input_enabled : bool = false:
 	set(val):
+		if disable_gamepad_input:
+			return
 		if gamepad_input_enabled != val:
 			gamepad_input_enabled = val
 			gamepad_input_changed.emit(val)
+var disable_gamepad_input : bool = false:
+	set(val):
+		if disable_gamepad_input == val:
+			return
+		if val:
+			gamepad_input_enabled = false
+			disable_gamepad_input = true
+		else:
+			disable_gamepad_input = false
+			_refresh_active_joypad()
 
 signal gamepad_input_changed(enabled: bool)
 signal active_joypad_changed(device: int)
@@ -148,7 +108,6 @@ signal active_joypad_changed(device: int)
 var _known_gamepads : Dictionary = {}
 
 func _ready() -> void:
-	load_settings()
 	Input.joy_connection_changed.connect(_on_joy_connection_changed)
 	_refresh_active_joypad()
 	

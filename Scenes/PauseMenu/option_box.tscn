@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bi5j3geghfav5"]
+
+[node name="OptionBox" type="HBoxContainer" unique_id=1369067453]
+
+[node name="Control" type="Control" parent="." unique_id=701852950]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="." unique_id=2045148310]
+layout_mode = 2
+text = "Setting"
+
+[node name="OptionButton" type="OptionButton" parent="." unique_id=1292497046 groups=["SettingsOption"]]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ExtraSetting" format=3 uid="uid://dnmlanswvissp"]
+
+[ext_resource type="Script" uid="uid://dkxmpvx4btwal" path="res://Scripts/PauseMenu/extra_setting.gd" id="1_2ddns"]
+
+[resource]
+script = ExtResource("1_2ddns")
+setting_name = "disable_gamepad_input"
+tooltip = "Ignore all input from gamepad devices.
+Can be used if a controller is connected but not used, and has stick drift / some other problem."
+metadata/_custom_type_script = "uid://dkxmpvx4btwal"

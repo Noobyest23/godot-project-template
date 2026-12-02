@@ -18,6 +18,35 @@ signal rebound_selected(event: InputEvent)
 
 var _default_keybinds: Dictionary = {}
 var _focus_memory: Dictionary = {}
+
+const LOCALE_MAP: Array[String] = ["en", "es", "fr", "de", "ja"]
+const GAMEPLAY_SETTING_KEYS: Array[String] = [
+	"invert_mouse_x",
+	"invert_mouse_y",
+	"invert_controller_x",
+	"invert_controller_y",
+	"touch_controls_mode",
+	"language",
+	"ui_scale",
+	"colorblind_mode",
+	"colorblind_intensity",
+	"screen_shake_enabled",
+	"screen_shake_intensity",
+]
+
+var _inv_mouse_x_toggle: CheckButton
+var _inv_mouse_y_toggle: CheckButton
+var _inv_ctrl_x_toggle: CheckButton
+var _inv_ctrl_y_toggle: CheckButton
+var _touch_controls_opt: OptionButton
+var _language_opt: OptionButton
+var _ui_scale_slider: HSlider
+var _colorblind_opt: OptionButton
+var _colorblind_intensity_slider: HSlider
+var _screen_shake_toggle: CheckButton
+var _screen_shake_intensity_slider: HSlider
+var _extra_settings: Array[ExtraSetting] = []
+var _extra_setting_controls: Dictionary = {}
 # Called when the node enters the scene tree for the first time.
 
 @export var ignore_keybind: bool = false
@@ -42,6 +71,25 @@ var _focus_memory: Dictionary = {}
 		
 		# Refresh your UI icons after loading
 		_refresh_keybind_buttons()
+
+@export var serialized_gameplay_settings: Dictionary:
+	get:
+		var data: Dictionary = {}
+		for key in GAMEPLAY_SETTING_KEYS:
+			data[key] = GameplaySettings.get(key)
+		for setting in _extra_settings:
+			if not setting.setting_name.is_empty() and setting.setting_name in GameplaySettings:
+				data[setting.setting_name] = GameplaySettings.get(setting.setting_name)
+		return data
+	set(value):
+		# This runs when the Savable system calls _load
+		for key in GAMEPLAY_SETTING_KEYS:
+			if value.has(key):
+				GameplaySettings.set(key, value[key])
+		for setting in _extra_settings:
+			if not setting.setting_name.is_empty() and value.has(setting.setting_name) and setting.setting_name in GameplaySettings:
+				GameplaySettings.set(setting.setting_name, value[setting.setting_name])
+		_sync_gameplay_settings_ui()
 
 func _enter_tree() -> void:
 	TreeRefs.pause_menu = self
@@ -178,21 +226,19 @@ func _ready() -> void:
 
 	# Invert toggles & Reset for Keyboard & Mouse
 	var kbm_vbox = $"HBoxContainer/TabContainer/Keyboard & Mouse/ScrollContainer/VBoxContainer"
-	var inv_mouse_x = CheckButton.new()
-	inv_mouse_x.text = "Invert Mouse X"
-	inv_mouse_x.editor_description = "Inverts horizontal mouse looking"
-	inv_mouse_x.button_pressed = GameplaySettings.invert_mouse_x
-	inv_mouse_x.toggled.connect(func(on): GameplaySettings.invert_mouse_x = on)
-	inv_mouse_x.add_to_group("SettingsOption")
-	kbm_vbox.add_child(inv_mouse_x)
+	_inv_mouse_x_toggle = CheckButton.new()
+	_inv_mouse_x_toggle.text = "Invert Mouse X"
+	_inv_mouse_x_toggle.editor_description = "Inverts horizontal mouse looking"
+	_inv_mouse_x_toggle.toggled.connect(func(on): GameplaySettings.invert_mouse_x = on)
+	_inv_mouse_x_toggle.add_to_group("SettingsOption")
+	kbm_vbox.add_child(_inv_mouse_x_toggle)
 	
-	var inv_mouse_y = CheckButton.new()
-	inv_mouse_y.text = "Invert Mouse Y"
-	inv_mouse_y.editor_description = "Inverts vertical mouse looking"
-	inv_mouse_y.button_pressed = GameplaySettings.invert_mouse_y
-	inv_mouse_y.toggled.connect(func(on): GameplaySettings.invert_mouse_y = on)
-	inv_mouse_y.add_to_group("SettingsOption")
-	kbm_vbox.add_child(inv_mouse_y)
+	_inv_mouse_y_toggle = CheckButton.new()
+	_inv_mouse_y_toggle.text = "Invert Mouse Y"
+	_inv_mouse_y_toggle.editor_description = "Inverts vertical mouse looking"
+	_inv_mouse_y_toggle.toggled.connect(func(on): GameplaySettings.invert_mouse_y = on)
+	_inv_mouse_y_toggle.add_to_group("SettingsOption")
+	kbm_vbox.add_child(_inv_mouse_y_toggle)
 
 	var reset_kbm = Button.new()
 	reset_kbm.text = "Reset Keyboard & Mouse to Defaults"
@@ -203,21 +249,19 @@ func _ready() -> void:
 
 	# Invert toggles & Reset for Controller
 	var ctrl_vbox = $HBoxContainer/TabContainer/Controller/ScrollContainer/VBoxContainer
-	var inv_ctrl_x = CheckButton.new()
-	inv_ctrl_x.text = "Invert Controller X"
-	inv_ctrl_x.editor_description = "Inverts horizontal controller stick looking"
-	inv_ctrl_x.button_pressed = GameplaySettings.invert_controller_x
-	inv_ctrl_x.toggled.connect(func(on): GameplaySettings.invert_controller_x = on)
-	inv_ctrl_x.add_to_group("SettingsOption")
-	ctrl_vbox.add_child(inv_ctrl_x)
+	_inv_ctrl_x_toggle = CheckButton.new()
+	_inv_ctrl_x_toggle.text = "Invert Controller X"
+	_inv_ctrl_x_toggle.editor_description = "Inverts horizontal controller stick looking"
+	_inv_ctrl_x_toggle.toggled.connect(func(on): GameplaySettings.invert_controller_x = on)
+	_inv_ctrl_x_toggle.add_to_group("SettingsOption")
+	ctrl_vbox.add_child(_inv_ctrl_x_toggle)
 	
-	var inv_ctrl_y = CheckButton.new()
-	inv_ctrl_y.text = "Invert Controller Y"
-	inv_ctrl_y.editor_description = "Inverts vertical controller stick looking"
-	inv_ctrl_y.button_pressed = GameplaySettings.invert_controller_y
-	inv_ctrl_y.toggled.connect(func(on): GameplaySettings.invert_controller_y = on)
-	inv_ctrl_y.add_to_group("SettingsOption")
-	ctrl_vbox.add_child(inv_ctrl_y)
+	_inv_ctrl_y_toggle = CheckButton.new()
+	_inv_ctrl_y_toggle.text = "Invert Controller Y"
+	_inv_ctrl_y_toggle.editor_description = "Inverts vertical controller stick looking"
+	_inv_ctrl_y_toggle.toggled.connect(func(on): GameplaySettings.invert_controller_y = on)
+	_inv_ctrl_y_toggle.add_to_group("SettingsOption")
+	ctrl_vbox.add_child(_inv_ctrl_y_toggle)
 
 	var reset_ctrl = Button.new()
 	reset_ctrl.text = "Reset Controller to Defaults"
@@ -231,21 +275,20 @@ func _ready() -> void:
 	var touch_label = Label.new()
 	touch_label.text = "On-Screen Touch Controls"
 	touch_box.add_child(touch_label)
-	var touch_opt = OptionButton.new()
-	touch_opt.add_item("Auto (Mobile/Touch)")
-	touch_opt.add_item("Always On")
-	touch_opt.add_item("Always Off")
-	touch_opt.selected = GameplaySettings.touch_controls_mode
-	touch_opt.item_selected.connect(func(idx): GameplaySettings.touch_controls_mode = idx)
-	touch_opt.editor_description = "Configures on-screen touch virtual joystick and action buttons"
-	touch_opt.add_to_group("SettingsOption")
-	touch_box.add_child(touch_opt)
+	_touch_controls_opt = OptionButton.new()
+	_touch_controls_opt.add_item("Auto (Mobile/Touch)")
+	_touch_controls_opt.add_item("Always On")
+	_touch_controls_opt.add_item("Always Off")
+	_touch_controls_opt.item_selected.connect(func(idx): GameplaySettings.touch_controls_mode = idx)
+	_touch_controls_opt.editor_description = "Configures on-screen touch virtual joystick and action buttons"
+	_touch_controls_opt.add_to_group("SettingsOption")
+	touch_box.add_child(_touch_controls_opt)
 	ctrl_vbox.add_child(touch_box)
 
 	_setup_accessibility_tab()
 	_setup_graphics_presets()
 
-	_connect_focus_to_description(self)
+	
 	
 	# fog button
 	$"HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer/Volumetric Fog".toggled.connect(_volumetric_fog_changed)
@@ -253,7 +296,11 @@ func _ready() -> void:
 	GameplaySettings.gamepad_input_changed.connect(_update_button_icons)
 	GameplaySettings.active_joypad_changed.connect(_update_button_icons)
 	tab_container.tab_changed.connect(_on_tab_changed)
+	
+	_setup_extra_settings()
+	_sync_gameplay_settings_ui()
 	_update_button_icons()
+	_connect_focus_to_description(self)
 
 func _on_tab_changed(tab_idx: int) -> void:
 	_update_button_icons()
@@ -266,8 +313,6 @@ func _on_close_button_pressed() -> void:
 	else:
 		get_parent().active_layer = false
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	if GameplaySettings:
-		GameplaySettings.save_settings()
 	get_parent().get_parent()._trigger_save()
 
 func _open() -> void:
@@ -827,27 +872,19 @@ func _setup_accessibility_tab() -> void:
 	lang_label.text = "Language"
 	lang_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lang_row.add_child(lang_label)
-	var lang_opt = OptionButton.new()
-	lang_opt.add_item("English (en)", 0)
-	lang_opt.add_item("Español (es)", 1)
-	lang_opt.add_item("Français (fr)", 2)
-	lang_opt.add_item("Deutsch (de)", 3)
-	lang_opt.add_item("日本語 (ja)", 4)
-	var locale_map = ["en", "es", "fr", "de", "ja"]
-	var cur_locale = GameplaySettings.language
-	var sel_idx = 0
-	for i in range(locale_map.size()):
-		if cur_locale.begins_with(locale_map[i]):
-			sel_idx = i
-			break
-	lang_opt.selected = sel_idx
-	lang_opt.item_selected.connect(func(idx):
-		if idx >= 0 and idx < locale_map.size():
-			GameplaySettings.language = locale_map[idx]
+	_language_opt = OptionButton.new()
+	_language_opt.add_item("English (en)", 0)
+	_language_opt.add_item("Español (es)", 1)
+	_language_opt.add_item("Français (fr)", 2)
+	_language_opt.add_item("Deutsch (de)", 3)
+	_language_opt.add_item("日本語 (ja)", 4)
+	_language_opt.item_selected.connect(func(idx):
+		if idx >= 0 and idx < LOCALE_MAP.size():
+			GameplaySettings.language = LOCALE_MAP[idx]
 	)
-	lang_opt.editor_description = "Selects the in-game display language."
-	lang_opt.add_to_group("SettingsOption")
-	lang_row.add_child(lang_opt)
+	_language_opt.editor_description = "Selects the in-game display language."
+	_language_opt.add_to_group("SettingsOption")
+	lang_row.add_child(_language_opt)
 	vbox.add_child(lang_row)
 
 	# 2. UI Scale Slider
@@ -856,18 +893,17 @@ func _setup_accessibility_tab() -> void:
 	ui_scale_label.text = "UI Scale"
 	ui_scale_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ui_scale_row.add_child(ui_scale_label)
-	var ui_scale_slider = HSlider.new()
-	ui_scale_slider.min_value = 0.75
-	ui_scale_slider.max_value = 1.5
-	ui_scale_slider.step = 0.05
-	ui_scale_slider.value = GameplaySettings.ui_scale
-	ui_scale_slider.custom_minimum_size = Vector2(160, 0)
-	ui_scale_slider.value_changed.connect(func(val):
+	_ui_scale_slider = HSlider.new()
+	_ui_scale_slider.min_value = 0.75
+	_ui_scale_slider.max_value = 1.5
+	_ui_scale_slider.step = 0.05
+	_ui_scale_slider.custom_minimum_size = Vector2(160, 0)
+	_ui_scale_slider.value_changed.connect(func(val):
 		GameplaySettings.ui_scale = val
 	)
-	ui_scale_slider.editor_description = "Adjusts overall user interface scaling factor."
-	ui_scale_slider.add_to_group("SettingsOption")
-	ui_scale_row.add_child(ui_scale_slider)
+	_ui_scale_slider.editor_description = "Adjusts overall user interface scaling factor."
+	_ui_scale_slider.add_to_group("SettingsOption")
+	ui_scale_row.add_child(_ui_scale_slider)
 	vbox.add_child(ui_scale_row)
 
 	# 3. Colorblind Filter OptionButton
@@ -876,20 +912,19 @@ func _setup_accessibility_tab() -> void:
 	cb_label.text = "Colorblind Filter"
 	cb_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cb_row.add_child(cb_label)
-	var cb_opt = OptionButton.new()
-	cb_opt.add_item("None (Off)", 0)
-	cb_opt.add_item("Protanopia (Red-blind)", 1)
-	cb_opt.add_item("Deuteranopia (Green-blind)", 2)
-	cb_opt.add_item("Tritanopia (Blue-blind)", 3)
-	cb_opt.add_item("Achromatopsia (Monochrome)", 4)
-	cb_opt.add_item("High Contrast", 5)
-	cb_opt.selected = GameplaySettings.colorblind_mode
-	cb_opt.item_selected.connect(func(idx):
+	_colorblind_opt = OptionButton.new()
+	_colorblind_opt.add_item("None (Off)", 0)
+	_colorblind_opt.add_item("Protanopia (Red-blind)", 1)
+	_colorblind_opt.add_item("Deuteranopia (Green-blind)", 2)
+	_colorblind_opt.add_item("Tritanopia (Blue-blind)", 3)
+	_colorblind_opt.add_item("Achromatopsia (Monochrome)", 4)
+	_colorblind_opt.add_item("High Contrast", 5)
+	_colorblind_opt.item_selected.connect(func(idx):
 		GameplaySettings.colorblind_mode = idx
 	)
-	cb_opt.editor_description = "Applies full-screen color correction filters for color vision deficiencies."
-	cb_opt.add_to_group("SettingsOption")
-	cb_row.add_child(cb_opt)
+	_colorblind_opt.editor_description = "Applies full-screen color correction filters for color vision deficiencies."
+	_colorblind_opt.add_to_group("SettingsOption")
+	cb_row.add_child(_colorblind_opt)
 	vbox.add_child(cb_row)
 
 	# 4. Colorblind Intensity Slider
@@ -898,30 +933,28 @@ func _setup_accessibility_tab() -> void:
 	cbi_label.text = "Filter Intensity"
 	cbi_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cbi_row.add_child(cbi_label)
-	var cbi_slider = HSlider.new()
-	cbi_slider.min_value = 0.0
-	cbi_slider.max_value = 1.0
-	cbi_slider.step = 0.05
-	cbi_slider.value = GameplaySettings.colorblind_intensity
-	cbi_slider.custom_minimum_size = Vector2(160, 0)
-	cbi_slider.value_changed.connect(func(val):
+	_colorblind_intensity_slider = HSlider.new()
+	_colorblind_intensity_slider.min_value = 0.0
+	_colorblind_intensity_slider.max_value = 1.0
+	_colorblind_intensity_slider.step = 0.05
+	_colorblind_intensity_slider.custom_minimum_size = Vector2(160, 0)
+	_colorblind_intensity_slider.value_changed.connect(func(val):
 		GameplaySettings.colorblind_intensity = val
 	)
-	cbi_slider.editor_description = "Adjusts the strength of the active colorblind filter."
-	cbi_slider.add_to_group("SettingsOption")
-	cbi_row.add_child(cbi_slider)
+	_colorblind_intensity_slider.editor_description = "Adjusts the strength of the active colorblind filter."
+	_colorblind_intensity_slider.add_to_group("SettingsOption")
+	cbi_row.add_child(_colorblind_intensity_slider)
 	vbox.add_child(cbi_row)
 
 	# 5. Screen Shake Toggle
-	var shake_toggle = CheckButton.new()
-	shake_toggle.text = "Screen Shake"
-	shake_toggle.button_pressed = GameplaySettings.screen_shake_enabled
-	shake_toggle.toggled.connect(func(pressed):
+	_screen_shake_toggle = CheckButton.new()
+	_screen_shake_toggle.text = "Screen Shake"
+	_screen_shake_toggle.toggled.connect(func(pressed):
 		GameplaySettings.screen_shake_enabled = pressed
 	)
-	shake_toggle.editor_description = "Enables or disables camera screen shake during impacts and explosions."
-	shake_toggle.add_to_group("SettingsOption")
-	vbox.add_child(shake_toggle)
+	_screen_shake_toggle.editor_description = "Enables or disables camera screen shake during impacts and explosions."
+	_screen_shake_toggle.add_to_group("SettingsOption")
+	vbox.add_child(_screen_shake_toggle)
 
 	# 6. Screen Shake Intensity Slider
 	var shake_int_row = HBoxContainer.new()
@@ -929,22 +962,64 @@ func _setup_accessibility_tab() -> void:
 	shake_int_label.text = "Shake Intensity"
 	shake_int_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	shake_int_row.add_child(shake_int_label)
-	var shake_int_slider = HSlider.new()
-	shake_int_slider.min_value = 0.0
-	shake_int_slider.max_value = 2.0
-	shake_int_slider.step = 0.1
-	shake_int_slider.value = GameplaySettings.screen_shake_intensity
-	shake_int_slider.custom_minimum_size = Vector2(160, 0)
-	shake_int_slider.value_changed.connect(func(val):
+	_screen_shake_intensity_slider = HSlider.new()
+	_screen_shake_intensity_slider.min_value = 0.0
+	_screen_shake_intensity_slider.max_value = 2.0
+	_screen_shake_intensity_slider.step = 0.1
+	_screen_shake_intensity_slider.custom_minimum_size = Vector2(160, 0)
+	_screen_shake_intensity_slider.value_changed.connect(func(val):
 		GameplaySettings.screen_shake_intensity = val
 	)
-	shake_int_slider.editor_description = "Scales the amplitude of screen shake effects."
-	shake_int_slider.add_to_group("SettingsOption")
-	shake_int_row.add_child(shake_int_slider)
+	_screen_shake_intensity_slider.editor_description = "Scales the amplitude of screen shake effects."
+	_screen_shake_intensity_slider.add_to_group("SettingsOption")
+	shake_int_row.add_child(_screen_shake_intensity_slider)
 	vbox.add_child(shake_int_row)
 
 	tab_container.add_child(access_panel)
 	_connect_focus_to_description(access_panel)
+	_sync_gameplay_settings_ui()
+
+func _sync_gameplay_settings_ui() -> void:
+	if _inv_mouse_x_toggle:
+		_inv_mouse_x_toggle.set_pressed_no_signal(GameplaySettings.invert_mouse_x)
+	if _inv_mouse_y_toggle:
+		_inv_mouse_y_toggle.set_pressed_no_signal(GameplaySettings.invert_mouse_y)
+	if _inv_ctrl_x_toggle:
+		_inv_ctrl_x_toggle.set_pressed_no_signal(GameplaySettings.invert_controller_x)
+	if _inv_ctrl_y_toggle:
+		_inv_ctrl_y_toggle.set_pressed_no_signal(GameplaySettings.invert_controller_y)
+	if _touch_controls_opt:
+		_touch_controls_opt.select(GameplaySettings.touch_controls_mode)
+	if _language_opt:
+		var sel_idx = 0
+		for i in range(LOCALE_MAP.size()):
+			if GameplaySettings.language.begins_with(LOCALE_MAP[i]):
+				sel_idx = i
+				break
+		_language_opt.select(sel_idx)
+	if _ui_scale_slider:
+		_ui_scale_slider.set_value_no_signal(GameplaySettings.ui_scale)
+	if _colorblind_opt:
+		_colorblind_opt.select(GameplaySettings.colorblind_mode)
+	if _colorblind_intensity_slider:
+		_colorblind_intensity_slider.set_value_no_signal(GameplaySettings.colorblind_intensity)
+	if _screen_shake_toggle:
+		_screen_shake_toggle.set_pressed_no_signal(GameplaySettings.screen_shake_enabled)
+	if _screen_shake_intensity_slider:
+		_screen_shake_intensity_slider.set_value_no_signal(GameplaySettings.screen_shake_intensity)
+	for s_name in _extra_setting_controls:
+		if not (s_name in GameplaySettings):
+			continue
+		var val = GameplaySettings.get(s_name)
+		var ctrl = _extra_setting_controls[s_name]
+		if ctrl is CheckButton:
+			ctrl.set_pressed_no_signal(bool(val))
+		elif ctrl is HSlider:
+			ctrl.set_value_no_signal(float(val))
+		elif ctrl is OptionButton:
+			var idx := int(val)
+			if idx >= 0 and idx < ctrl.item_count:
+				ctrl.select(idx)
 
 func _setup_graphics_presets() -> void:
 	var graphics_vbox = $HBoxContainer/TabContainer/Graphics/ScrollContainer/VBoxContainer
@@ -1020,3 +1095,77 @@ func _on_rendering_preset_selected(idx: int) -> void:
 	
 	if TreeRefs.toaster:
 		TreeRefs.toaster.toast(null, "Rendering profile applied")
+
+func _setup_extra_settings() -> void:
+	var gameplay_vbox = $HBoxContainer/TabContainer/Gameplay/ScrollContainer/VBoxContainer
+	if not gameplay_vbox:
+		return
+
+	var dir = DirAccess.open("res://Resources/ExtraSettings")
+	if not dir:
+		return
+
+	var setting_paths: PackedStringArray = dir.get_files()
+	setting_paths.sort()
+	_extra_settings.clear()
+	_extra_setting_controls.clear()
+
+	for path in setting_paths:
+		var clean_path = path.trim_suffix(".remap")
+		if not (clean_path.ends_with(".tres") or clean_path.ends_with(".res")):
+			continue
+		var res = load("res://Resources/ExtraSettings/" + clean_path)
+		if res is ExtraSetting:
+			_extra_settings.append(res)
+
+	var check_btn_scn: PackedScene = load("res://Scenes/PauseMenu/check_box.tscn")
+	var slider_btn_scn: PackedScene = load("res://Scenes/PauseMenu/slider.tscn")
+	var option_btn_scn: PackedScene = load("res://Scenes/PauseMenu/option_box.tscn")
+
+	for setting in _extra_settings:
+		if setting.setting_name.is_empty():
+			push_warning("ExtraSetting '%s' has an empty setting_name; skipping." % setting.resource_path)
+			continue
+		var label_text := setting.get_label_text()
+		match setting.ui_type:
+			ExtraSetting.UI_TYPE.CHECK_BOX:
+				var inst: CheckButton = check_btn_scn.instantiate()
+				inst.name = setting.setting_name
+				inst.text = label_text
+				inst.editor_description = setting.tooltip
+				inst.add_to_group("SettingsOption")
+				inst.toggled.connect(_on_extra_setting_changed.bind(setting.setting_name))
+				gameplay_vbox.add_child(inst)
+				_extra_setting_controls[setting.setting_name] = inst
+			ExtraSetting.UI_TYPE.SLIDER:
+				var inst = slider_btn_scn.instantiate()
+				inst.name = setting.setting_name
+				inst.get_node("Label").text = label_text
+				var slider_inst: HSlider = inst.get_node("HSlider")
+				slider_inst.min_value = setting.min_value
+				slider_inst.max_value = setting.max_value
+				slider_inst.step = setting.step
+				slider_inst.editor_description = setting.tooltip
+				slider_inst.add_to_group("SettingsOption")
+				slider_inst.value_changed.connect(_on_extra_setting_changed.bind(setting.setting_name))
+				gameplay_vbox.add_child(inst)
+				_extra_setting_controls[setting.setting_name] = slider_inst
+			ExtraSetting.UI_TYPE.OPTION_BOX:
+				var inst = option_btn_scn.instantiate()
+				inst.name = setting.setting_name
+				inst.get_node("Label").text = label_text
+				var option_btn_inst: OptionButton = inst.get_node("OptionButton")
+				option_btn_inst.clear()
+				for option in setting.option_button_options:
+					option_btn_inst.add_item(option)
+				option_btn_inst.editor_description = setting.tooltip
+				option_btn_inst.add_to_group("SettingsOption")
+				option_btn_inst.item_selected.connect(_on_extra_setting_changed.bind(setting.setting_name))
+				gameplay_vbox.add_child(inst)
+				_extra_setting_controls[setting.setting_name] = option_btn_inst
+
+func _on_extra_setting_changed(value: Variant, s_name: String) -> void:
+	if s_name in GameplaySettings:
+		GameplaySettings.set(s_name, value)
+	else:
+		push_warning("ExtraSetting '%s' does not exist on GameplaySettings." % s_name)

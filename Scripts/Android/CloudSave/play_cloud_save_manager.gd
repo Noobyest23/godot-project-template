@@ -103,8 +103,6 @@ func show_saved_games_ui(title: String = "Saved Games", allow_add: bool = false,
 	else:
 		if mock_in_editor:
 			print("[PlayCloudSave Mock] Opening simulated saved games picker...")
-			if TreeRefs.toaster:
-				TreeRefs.toaster.toast(null, "Cloud Save UI Picker (Simulated)")
 			# Simulate loading slot 0
 			load_slot_from_cloud(SaveManager.save_slot)
 
@@ -120,8 +118,6 @@ func _on_game_saved(is_saved: bool, save_data_name: String, _save_data_descripti
 	if is_saved:
 		print("[PlayCloudSave] Cloud save successful for: ", save_data_name)
 		cloud_save_completed.emit(slot, save_data_name)
-		if TreeRefs.toaster:
-			TreeRefs.toaster.toast(null, "Cloud Save Synchronized")
 	else:
 		printerr("[PlayCloudSave] Cloud save failed for: ", save_data_name)
 		cloud_save_failed.emit(slot, "GPGS save operation failed")
@@ -138,8 +134,6 @@ func _on_game_loaded(snapshot: PlayGamesSnapshot) -> void:
 	if level_name != "":
 		print("[PlayCloudSave] Cloud load successfully restored level '%s' into slot %s" % [level_name, str(slot)])
 		cloud_load_completed.emit(slot, level_name)
-		if TreeRefs.toaster:
-			TreeRefs.toaster.toast(null, "Cloud Save Restored (%s)" % level_name)
 	else:
 		cloud_load_failed.emit(slot, "Failed to unpack cloud save payload")
 

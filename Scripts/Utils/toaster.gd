@@ -2,10 +2,10 @@
 class_name Toaster
 extends Control
 
-@onready var texture_rect: TextureRect = $PanelContainer/HBoxContainer/TextureRect
-@onready var label: Label = $PanelContainer/HBoxContainer/Label
+@onready var texture_rect: TextureRect = $CenterContainer/PanelContainer/HBoxContainer/TextureRect
+@onready var label: Label = $CenterContainer/PanelContainer/HBoxContainer/Label
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var gpu_particles_2d: GPUParticles2D = $GPUParticles2D
+@onready var gpu_particles_2d: GPUParticles2D = $CenterAnchor/GPUParticles2D
 
 @export var toast_rare_test = false:
 	set(_a):
@@ -15,13 +15,14 @@ func _ready() -> void:
 	TreeRefs.toaster = self
 
 func toast(icon: Texture, text: String) -> void:
-	texture_rect.texture = icon
-	label.text = text
-	animation_player.stop()
-	animation_player.play("flair")
+	_show_toast(icon, text, "flair")
 
 func toast_rare(icon: Texture, text: String) -> void:
+	_show_toast(icon, text, "flair_rare")
+
+func _show_toast(icon: Texture, text: String, anim_name: String) -> void:
 	texture_rect.texture = icon
+	texture_rect.visible = icon != null
 	label.text = text
 	animation_player.stop()
-	animation_player.play("flair_rare")
+	animation_player.play(anim_name)
